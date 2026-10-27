@@ -1,5 +1,8 @@
 # Pendientes del cliente
 
+> **27-oct:** el cliente pide muchos cambios. El costo de IA para rehacer fotos y clips de las dos
+> webs (B2C + Partners) está en `COSTO-IA-REHACER-MEDIA.md`: ~USD 105 de créditos, cobrar USD 150.
+
 ## Para retomar (estado al 19-oct-2026)
 
 Ronda de correcciones por videos del cliente: **todo hecho y en producción.** Lo último (19-oct):
