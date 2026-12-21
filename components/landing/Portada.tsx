@@ -1,16 +1,16 @@
 "use client";
 
 // La portada: el video de la clase a pantalla completa y, con el scroll, los cuatro tiempos del
-// boceto de Gerardo (Esencia, Propósito, Experiencia, Tu vida). Al final el video se cierra en
-// un círculo: es EL SOL del salón, y alrededor quedan los cuatro indicadores de confianza.
-// Ese es el momento del sitio; el resto de la página es más quieto a propósito.
+// boceto de Gerardo (Esencia, Propósito, Experiencia, Tu vida). Al final el video se asienta en
+// una lámina redondeada y debajo quedan los cuatro indicadores de confianza. El preloader abre
+// el sitio con el gesto inverso (la lámina se abre a pantalla completa): components/Precarga.tsx.
 //
 // Cómo está hecho:
 // - Pista alta (`.portada`, 560svh) con un escenario `sticky` de una pantalla. Sin pin de GSAP.
 // - Un solo timeline con scrub recorre la pista: cambia de tiempo, y en el último tramo achica
-//   el recorte circular del video (clip-path), apaga el velo y enciende el halo tricolor.
-// - El radio y el centro del sol se calculan en píxeles según la pantalla (más chico y más
-//   arriba en celular) y se recalculan en cada refresh.
+//   el recorte del video (clip-path) y apaga el velo.
+// - Los márgenes del marco se calculan en píxeles según la pantalla (lib/marco.ts) y se
+//   recalculan en cada refresh.
 // - Sin JS o con "reducir movimiento" la pista mide una pantalla y se ve sólo el primer tiempo,
 //   con los indicadores debajo (CSS: `html:not(.portada-viva)`).
 //
@@ -18,7 +18,7 @@
 // sobreexpuesto y se asienta → la pregunta palabra por palabra → la bajada → cae el menú → el
 // botón. Hasta entonces header y texto están ocultos por la clase `entrada` del <html>.
 //
-// El video es el montaje de seis planos de la landing B2B (provisorio para el B2C).
+// El video es el propio de la B2C (`portada-b2c`, cinco planos).
 
 import { useEffect, useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
@@ -29,6 +29,7 @@ import { cta } from "@/content/sitio";
 import { linkWhatsApp } from "@/lib/whatsapp";
 import { movimientoReducido } from "@/lib/motion";
 import { precargaLista } from "@/lib/precarga";
+import { medidasMarco } from "@/lib/marco";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -94,17 +95,7 @@ export default function Portada() {
       // ---- El marco: al final el video se asienta en una lámina redondeada y debajo quedan
       //      los cuatro indicadores de confianza. Márgenes del recorte, en píxeles. ----
       const marco = { t: 0, x: 0, b: 0, r: 0 };
-      const medidas = () => {
-        const w = escena.clientWidth,
-          h = escena.clientHeight;
-        const movil = w < 768;
-        return {
-          t: movil ? 76 : 88,
-          x: Math.max(16, Math.min(w * 0.026, 48)),
-          b: movil ? h * 0.44 : h * 0.27,
-          r: movil ? 24 : 36,
-        };
-      };
+      const medidas = () => medidasMarco(escena.clientWidth, escena.clientHeight);
       const pintar = () => {
         escena.style.setProperty("--m-t", `${marco.t.toFixed(1)}px`);
         escena.style.setProperty("--m-x", `${marco.x.toFixed(1)}px`);
@@ -167,7 +158,8 @@ export default function Portada() {
       gsap.set(titulo, { opacity: 0 });
       gsap.set(resto, { opacity: 0, y: 30 });
       gsap.set("[data-pasos]", { opacity: 0 });
-      gsap.set(video.current, { scale: 1.2, filter: "brightness(1.7) saturate(1.15)" });
+      // Apenas subido de luz: se ve así dentro de la lámina del preloader, sobre papel
+      gsap.set(video.current, { scale: 1.2, filter: "brightness(1.3) saturate(1.05)" });
       gsap.set("[data-portada-velo]", { opacity: 0.3 });
 
       precargaLista.then(() => {
@@ -203,9 +195,7 @@ export default function Portada() {
   return (
     <section ref={raiz} id="inicio" className="portada" aria-labelledby="portada-titulo">
       <div data-portada-escena className="portada-escena">
-        {/* El halo del sol: el tricolor de la fachada, detrás del círculo */}
-
-        {/* El video y su velo comparten el recorte circular */}
+        {/* El video y su velo comparten el recorte */}
         <div data-portada-video className="portada-video oscuro">
           <video
             ref={video}

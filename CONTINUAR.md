@@ -28,12 +28,27 @@ Los scripts con los prompts sí están: `scripts/gen-21-dic/` (corren desde
   halo se descartó). Bloques oscuros en `noche` con el atardecer del pie (el verde se descartó).
 - Pilares: cada uno queda quieto 75svh antes de que el siguiente lo tape, y ya no se oscurece.
 
+## Hecho el 21-dic (segunda sesión)
+
+- Preloader propio de la B2C (antes era el mismo de la B2B): papel, isotipo en tinta y la línea
+  tricolor, que avanza con la carga real (fuentes, cuadro inicial, video listo; piso 0,9 s, tope
+  4,5 s). Salida: la línea se abre en la lámina de la portada y la lámina en la pantalla entera
+  (`components/Precarga.tsx`, medidas compartidas en `lib/marco.ts`). Medido en local: ~3,6 s en
+  total con todo rápido, ~5 s a 1,6 Mbps. **Sin commitear ni publicar: falta que Lautaro lo vea.**
+
 ## Pendiente
 
 - Que Lautaro vea el video en movimiento y la tanda de la noche (equipo, Equipamiento, pilares).
 - En la foto del equipo quedó una línea fina de la viga sobre el vidrio; avisar si molesta.
-- Repasar celular (390 px) después del ajuste de alto y de los pilares: no se volvió a capturar.
-- URL pública para Gerardo (los previews de Vercel piden login): proyecto aparte con noindex, como
-  la B2B. No se creó.
+- Celular (390 px) repasado el 21-dic a la noche, con Chrome emulado: sin desborde horizontal ni
+  errores de consola; preloader, portada en 4 tiempos, pilares y pie bien. También con
+  `prefers-reduced-motion` (la portada queda en una pantalla) y escritorio 1440×900 (cada sección
+  mide 1 pantalla). Único detalle: en el pilar 1 el isotipo de la pared queda cortado contra el
+  borde derecho (la foto 16:9 no da para que entren la recepcionista y el isotipo a la vez).
+- **URL pública para Gerardo: https://fosque-reformer-b2c.vercel.app** (21-dic, noindex, sin login).
+  Es un proyecto de Vercel aparte (`fosque-reformer-b2c`, `prj_Pa1FKbBdQKOmXMzW92yrxQr32qCZ`); el
+  `.vercel/` del repo sigue apuntando al proyecto original. Para volver a publicar ahí, desde esta rama:
+  `VERCEL_ORG_ID=team_L0j0G63bpw9TEydWSb2mQPL3 VERCEL_PROJECT_ID=prj_Pa1FKbBdQKOmXMzW92yrxQr32qCZ
+  vercel deploy --prod --yes --scope lautaro-mendez-s-projects`. No se actualiza sola con el push.
 - Mandarle `DUDAS-PARA-GERARDO.md`. WhatsApp real. Precio de la B2C sin cerrar.
-- No probado: Safari/Mac con trackpad, `prefers-reduced-motion`, primera visita con preloader.
+- No probado: Safari/Mac con trackpad ni un iPhone real.

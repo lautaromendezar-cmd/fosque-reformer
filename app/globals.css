@@ -339,7 +339,11 @@ html.motor-listo [data-foto]:not(.revelado) {
   transform-origin: left;
 }
 
-/* ---------- Preloader (sólo la primera visita de la sesión) ---------- */
+/* ---------- Preloader (sólo la primera visita de la sesión) ----------
+   Papel con el isotipo en tinta y la línea tricolor, que avanza con la carga real. Al terminar,
+   la línea se abre en la lámina de la portada y la lámina en la pantalla entera: es una ventana
+   (`.precarga-ventana`, transparente, con una sombra enorme color papel alrededor) por la que
+   se ve el video que ya está corriendo debajo. */
 .precarga {
   position: fixed;
   inset: 0;
@@ -347,8 +351,8 @@ html.motor-listo [data-foto]:not(.revelado) {
   display: none;
   place-items: center;
   overflow: hidden;
-  background: var(--color-noche);
-  color: var(--color-hueso);
+  background: var(--color-papel);
+  color: var(--color-noche);
 }
 html.precargando .precarga {
   display: grid;
@@ -356,26 +360,25 @@ html.precargando .precarga {
 html.precargando body {
   overflow: hidden;
 }
-.precarga-linea {
+.precarga-riel {
+  position: relative;
   height: 2px;
   width: min(15rem, 52vw);
+  border-radius: 2px;
+  background: rgb(23 17 14 / 0.1);
+}
+.precarga-linea {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
   background: linear-gradient(90deg, var(--color-magenta), var(--color-coral), var(--color-naranja), var(--color-ambar));
   transform-origin: left;
   transform: scaleX(0);
 }
-/* El follaje respira mientras carga */
-.precarga-respira {
-  animation: precarga-respira 2.4s ease-in-out infinite alternate;
-}
-@keyframes precarga-respira {
-  from {
-    transform: scale(1);
-    opacity: 0.72;
-  }
-  to {
-    transform: scale(1.07);
-    opacity: 1;
-  }
+.precarga-ventana {
+  position: absolute;
+  visibility: hidden;
+  box-shadow: 0 0 0 150vmax var(--color-papel);
 }
 /* La entrada de la portada: hasta que Portada.tsx toma el control, el header y el texto no se ven
    (así no parpadean antes de animarse). La clase `entrada` la pone el script inline del <head>

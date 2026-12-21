@@ -1,26 +1,30 @@
 "use client";
 
-// Preloader de cine (~3 s), sólo en la primera visita de la sesión: el script inline del <head>
-// decide si se muestra (clase `precargando`) y tiene su propio respaldo por si esto no corre.
+// Preloader de la B2C, sólo en la primera visita de la sesión: el script inline del <head> decide
+// si se muestra (clase `precargando`) y tiene su propio respaldo por si esto no corre.
 //
-// La idea: una sala a oscuras antes de la película. Fondo noche con el Follaje (las mismas sombras
-// de palmas de las secciones) respirando, y en el centro el isotipo mientras la línea tricolor y
-// el contador cargan. (Hubo un sol que latía detrás de la marca y bandas negras de cine: Lautaro
-// pidió sacar las dos cosas.)
-// La salida es la transición a la película: la marca se va, la pantalla se llena de luz tibia y
-// esa luz se disuelve sobre el video de la portada, que arranca sobreexpuesto y se asienta
-// (components/landing/Portada.tsx). `avisarPrecargaLista()` se llama justo antes de disolver, así
-// la portada ya está animando cuando aparece.
+// Papel, el isotipo en tinta y la línea tricolor. La línea NO es un adorno: avanza con lo que
+// de verdad tiene que estar para que la portada se vea bien (las fuentes, el cuadro inicial y el
+// video listo para correr). Dura lo que tarde eso, con un piso para que se alcance a leer la
+// marca y un tope para que nunca quede trabado (conexión mala, iPhone en ahorro de batería que
+// no deja cargar el video sin un toque).
 //
-// Terminada la salida, la capa se desmonta (lleva dos Follaje con sus tweens: no tienen que
-// quedar vivos debajo del sitio).
+// La salida es el gesto inverso al cierre de la portada: la línea se abre en la lámina redondeada
+// (la misma en la que el video se asienta al final del recorrido, lib/marco.ts) y la lámina se
+// abre hasta ocupar la pantalla. Es una ventana transparente con papel alrededor: lo que se ve
+// adentro es el video real de la portada, que ya está corriendo debajo.
+// `avisarPrecargaLista()` se llama cuando la lámina empieza a abrirse, así el título entra
+// mientras termina de abrirse. En las páginas sin portada (términos, privacidad) sólo se disuelve.
 
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import Isotipo from "./Isotipo";
-import Follaje from "./Follaje";
 import { avisarPrecargaLista } from "@/lib/precarga";
+import { medidasMarco } from "@/lib/marco";
 import { movimientoReducido } from "@/lib/motion";
+
+const PISO = 0.9; // segundos mínimos con la marca en pantalla
+const TOPE = 4.5; // segundos máximos de espera por la carga
 
 export default function Precarga() {
   const capa = useRef<HTMLDivElement>(null);
@@ -30,7 +34,6 @@ export default function Precarga() {
     const html = document.documentElement;
     if (!html.classList.contains("precargando")) {
       avisarPrecargaLista();
-      // Sin preloader: la capa (con sus dos Follaje) se desmonta en el próximo cuadro
       const id = requestAnimationFrame(() => setFin(true));
       return () => cancelAnimationFrame(id);
     }
@@ -53,29 +56,115 @@ export default function Precarga() {
     }
 
     const el = capa.current!;
-    const q = (s: string) => el.querySelector<HTMLElement>(s);
-    const cuenta = q("[data-precarga-cuenta]")!;
-    const n = { v: 0 };
+    const q = (s: string) => el.querySelector<HTMLElement>(s)!;
+    const marca = q("[data-precarga-marca]");
+    const linea = q(".precarga-linea");
+    const riel = q(".precarga-riel");
+    const ventana = q(".precarga-ventana");
+    const limpiar: (() => void)[] = [];
+    let salida: gsap.core.Timeline | null = null;
+    let saliendo = false;
 
-    const tl = gsap.timeline({ onComplete: terminar });
-    tl
-      // 1 · Se arma la sala: el follaje
-      .fromTo(q("[data-precarga-follaje]"), { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1, duration: 1.4, ease: "power2.out" }, 0)
-      // 2 · La marca entra enfocando, y carga
-      .fromTo(q("[data-precarga-iso]"), { opacity: 0, scale: 0.86, filter: "blur(18px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 1.1, ease: "expo.out" }, 0.3)
-      .fromTo(q("[data-precarga-pie]"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 0.55)
-      .to(q(".precarga-linea"), { scaleX: 1, duration: 1.45, ease: "power2.inOut" }, 0.55)
-      .to(n, { v: 100, duration: 1.45, ease: "power2.inOut", onUpdate: () => (cuenta.textContent = String(Math.round(n.v)).padStart(3, "0")) }, 0.55)
-      // 3 · La transición a la película: la marca se va y la pantalla se llena de luz
-      .to(q("[data-precarga-marca]"), { opacity: 0, y: -18, filter: "blur(10px)", duration: 0.4, ease: "power2.in" }, 2.05)
-      .to(q("[data-precarga-follaje]"), { opacity: 0, scale: 1.2, duration: 0.8, ease: "power2.in" }, 2.15)
-      .to(q("[data-precarga-luz]"), { opacity: 1, duration: 0.85, ease: "power2.in" }, 2.2)
-      // 4 · La luz se disuelve sobre el video
-      .call(avisarPrecargaLista, undefined, 2.95)
-      .to(el, { opacity: 0, duration: 0.85, ease: "power2.out" }, 3.0);
+    // ---- La marca entra ----
+    const entrada = gsap
+      .timeline()
+      .fromTo(q("[data-precarga-iso]"), { opacity: 0, y: 14, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.8, ease: "expo.out" }, 0.05)
+      .fromTo(riel, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0.25);
+
+    // ---- La carga real: cada cosa que llega empuja la línea ----
+    const avance = gsap.quickTo(linea, "scaleX", { duration: 0.6, ease: "power2.out" });
+    const video = document.querySelector<HTMLVideoElement>("video[data-video-fondo]");
+    const partes = { fuentes: 0, cuadro: video ? 0 : 1, video: video ? 0 : 1 };
+    const pintar = () => avance(0.06 + 0.94 * (partes.fuentes * 0.2 + partes.cuadro * 0.25 + partes.video * 0.55));
+    pintar();
+
+    const esperas: Promise<void>[] = [];
+    esperas.push(
+      document.fonts.ready.then(() => {
+        partes.fuentes = 1;
+        pintar();
+      }),
+    );
+    if (video) {
+      esperas.push(
+        new Promise<void>((listo) => {
+          const img = new Image();
+          img.onload = img.onerror = () => {
+            partes.cuadro = 1;
+            pintar();
+            listo();
+          };
+          img.src = video.poster;
+        }),
+      );
+      esperas.push(
+        new Promise<void>((listo) => {
+          // HAVE_FUTURE_DATA alcanza para arrancar; `progress` va mostrando lo que baja mientras
+          const mirar = () => {
+            if (video.readyState >= 3) {
+              partes.video = 1;
+              pintar();
+              quitar();
+              listo();
+              return;
+            }
+            const d = video.duration;
+            if (d && video.buffered.length) partes.video = Math.max(partes.video, Math.min(0.9, video.buffered.end(video.buffered.length - 1) / Math.min(d, 3)));
+            else if (video.readyState >= 1) partes.video = Math.max(partes.video, 0.25);
+            pintar();
+          };
+          const eventos = ["loadedmetadata", "loadeddata", "progress", "canplay", "playing", "error"] as const;
+          const quitar = () => eventos.forEach((e) => video.removeEventListener(e, mirar));
+          eventos.forEach((e) => video.addEventListener(e, mirar));
+          limpiar.push(quitar);
+          mirar();
+        }),
+      );
+    }
+
+    // ---- La salida ----
+    const salir = () => {
+      if (saliendo || terminado) return;
+      saliendo = true;
+      avance(1);
+      const w = el.clientWidth,
+        h = el.clientHeight;
+      const escena = document.querySelector("[data-portada-escena]");
+      salida = gsap.timeline({ onComplete: terminar, delay: 0.2 });
+
+      if (!escena) {
+        // Página sin portada: la marca se va y el papel se disuelve
+        salida
+          .to(marca, { opacity: 0, y: -14, duration: 0.35, ease: "power2.in" }, 0)
+          .call(avisarPrecargaLista, undefined, 0.3)
+          .to(el, { opacity: 0, duration: 0.5, ease: "power2.out" }, 0.3);
+        return;
+      }
+
+      const r = riel.getBoundingClientRect();
+      const m = medidasMarco(w, h);
+      salida
+        // El isotipo se va; queda la línea sola
+        .to(q("[data-precarga-iso]"), { opacity: 0, y: -16, filter: "blur(8px)", duration: 0.35, ease: "power2.in" }, 0)
+        // La línea pasa a ser la ventana: mismo lugar y tamaño, y de ahí se abre en la lámina
+        .set(ventana, { visibility: "visible", left: r.left, top: r.top, width: r.width, height: r.height, borderRadius: 2 }, 0.3)
+        .set(el, { backgroundColor: "transparent" }, 0.3)
+        .to(riel, { opacity: 0, duration: 0.3, ease: "power1.out" }, 0.34)
+        .to(ventana, { left: m.x, top: m.t, width: w - m.x * 2, height: h - m.t - m.b, borderRadius: m.r, duration: 0.85, ease: "expo.inOut" }, 0.3)
+        // Y la lámina se abre a pantalla completa mientras entra el título
+        .call(avisarPrecargaLista, undefined, 1.0)
+        .to(ventana, { left: 0, top: 0, width: w, height: h, borderRadius: 0, duration: 0.95, ease: "power3.inOut" }, 1.12);
+    };
+
+    const piso = new Promise<void>((r) => gsap.delayedCall(PISO, r));
+    const tope = gsap.delayedCall(TOPE, salir);
+    Promise.all([piso, ...esperas]).then(salir);
 
     return () => {
-      tl.kill();
+      tope.kill();
+      entrada.kill();
+      salida?.kill();
+      limpiar.forEach((f) => f());
       terminar();
     };
   }, []);
@@ -83,30 +172,16 @@ export default function Precarga() {
   if (fin) return null;
 
   return (
-    <div ref={capa} className="precarga oscuro" aria-hidden="true">
-      {/* El fondo que respira: las sombras de palmas de las secciones, en su versión de noche */}
-      <div data-precarga-follaje className="absolute inset-0 isolate">
-        <div className="precarga-respira absolute inset-0 isolate">
-          <Follaje composicion="hero" tono="oscuro" intensidad={2.6} luz={false} />
-          <Follaje composicion="pie" tono="oscuro" intensidad={2.2} luz={false} />
-        </div>
-      </div>
-
-      {/* La luz de la salida: sube pareja hasta llenar la pantalla y se disuelve sobre el video */}
-      <div data-precarga-luz className="absolute inset-0 bg-[#ffd9a0] opacity-0" />
-
-      <div data-precarga-marca className="relative flex flex-col items-center gap-7 text-hueso">
+    <div ref={capa} className="precarga" aria-hidden="true">
+      <div className="precarga-ventana" />
+      <div data-precarga-marca className="relative flex flex-col items-center gap-7">
         <div data-precarga-iso>
           <Isotipo className="h-20 w-auto md:h-24" />
         </div>
-        <div data-precarga-pie className="flex flex-col items-center gap-3">
+        <div className="precarga-riel">
           <div className="precarga-linea" />
-          <span data-precarga-cuenta className="cifra text-[0.6875rem] tracking-[0.3em] text-hueso/60">
-            000
-          </span>
         </div>
       </div>
-
     </div>
   );
 }
