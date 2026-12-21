@@ -34,8 +34,8 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
 
 // Tramos del timeline (0 a 1 de la pista). Cada tiempo se queda quieto para leerlo.
 const CAMBIOS = [0.17, 0.37, 0.57]; // dónde se pasa al tiempo siguiente
-const CIERRE = 0.76; // el último tiempo se va y el video empieza a cerrarse
-const SOL = 0.93; // el sol ya está formado
+const CIERRE = 0.78; // el último tiempo se va y el video empieza a achicarse
+const SOL = 0.93; // el video ya quedó en su marco
 
 export default function Portada() {
   const raiz = useRef<HTMLElement>(null);
@@ -91,39 +91,37 @@ export default function Portada() {
       const titulo = tiempos[0].querySelector<HTMLElement>("h1")!;
       const resto = gsap.utils.toArray<HTMLElement>("[data-entra]", tiempos[0]);
 
-      // ---- El sol: radio y centro del recorte, en píxeles ----
-      const sol = { r: 0, cx: 0, cy: 0 };
+      // ---- El marco: al final el video se asienta en una lámina redondeada y debajo quedan
+      //      los cuatro indicadores de confianza. Márgenes del recorte, en píxeles. ----
+      const marco = { t: 0, x: 0, b: 0, r: 0 };
       const medidas = () => {
         const w = escena.clientWidth,
           h = escena.clientHeight;
         const movil = w < 768;
         return {
-          lleno: Math.hypot(w, h) / 2 + 4,
-          r: movil ? Math.min(w * 0.3, h * 0.17) : Math.min(w * 0.19, h * 0.36),
-          cx: w / 2,
-          cy: movil ? h * 0.27 : h * 0.5,
-          cy0: h / 2,
+          t: movil ? 76 : 88,
+          x: Math.max(16, Math.min(w * 0.026, 48)),
+          b: movil ? h * 0.44 : h * 0.27,
+          r: movil ? 24 : 36,
         };
       };
       const pintar = () => {
-        escena.style.setProperty("--sol-r", `${sol.r.toFixed(1)}px`);
-        escena.style.setProperty("--sol-x", `${sol.cx.toFixed(1)}px`);
-        escena.style.setProperty("--sol-y", `${sol.cy.toFixed(1)}px`);
+        escena.style.setProperty("--m-t", `${marco.t.toFixed(1)}px`);
+        escena.style.setProperty("--m-x", `${marco.x.toFixed(1)}px`);
+        escena.style.setProperty("--m-b", `${marco.b.toFixed(1)}px`);
+        escena.style.setProperty("--m-r", `${marco.r.toFixed(1)}px`);
       };
-      const m0 = medidas();
-      Object.assign(sol, { r: m0.lleno, cx: m0.cx, cy: m0.cy0 });
       pintar();
-      // El halo mide según el sol ya formado; se recalcula si cambia la pantalla
-      const medirHalo = () => escena.style.setProperty("--halo", `${medidas().r.toFixed(1)}px`);
-      medirHalo();
-      ScrollTrigger.addEventListener("refreshInit", medirHalo);
-      limpiar.push(() => ScrollTrigger.removeEventListener("refreshInit", medirHalo));
+      // El lugar de los indicadores se reserva con la medida final, no con la animada
+      const medirPie = () => escena.style.setProperty("--pie", `${medidas().b.toFixed(1)}px`);
+      medirPie();
+      ScrollTrigger.addEventListener("refreshInit", medirPie);
+      limpiar.push(() => ScrollTrigger.removeEventListener("refreshInit", medirPie));
       html.classList.add("portada-viva");
 
       // ---- El recorrido con el scroll ----
       gsap.set(tiempos.slice(1), { autoAlpha: 0, y: 60 });
       gsap.set(confianza, { autoAlpha: 0, y: 30 });
-      gsap.set("[data-sol-halo]", { opacity: 0, scale: 0.6 });
       const tl = gsap.timeline({
         defaults: { ease: "none" },
         scrollTrigger: {
@@ -146,13 +144,14 @@ export default function Portada() {
       tl.fromTo("[data-paso]:nth-child(4) i", { scaleX: 0 }, { scaleX: 1, duration: CIERRE - CAMBIOS[2] }, CAMBIOS[2])
         // el último tiempo y la botonera se van
         .to([tiempos[3], "[data-pasos]"], { autoAlpha: 0, y: -50, duration: 0.05, ease: "power2.in" }, CIERRE - 0.04)
-        // el video se cierra en el sol
+        // el video se asienta en su marco
         .to(
-          sol,
+          marco,
           {
+            t: () => medidas().t,
+            x: () => medidas().x,
+            b: () => medidas().b,
             r: () => medidas().r,
-            cx: () => medidas().cx,
-            cy: () => medidas().cy,
             duration: SOL - CIERRE,
             ease: "power2.inOut",
             onUpdate: pintar,
@@ -160,9 +159,8 @@ export default function Portada() {
           CIERRE,
         )
         .to("[data-portada-velo]", { opacity: 0, duration: 0.1 }, CIERRE + 0.02)
-        .to(video.current, { scale: 1.18, duration: SOL - CIERRE, ease: "power2.inOut" }, CIERRE)
-        .to("[data-sol-halo]", { opacity: 1, scale: 1, duration: 0.12, ease: "power2.out" }, CIERRE + 0.07)
-        .to(confianza, { autoAlpha: 1, y: 0, duration: 0.06, stagger: 0.012, ease: "power2.out" }, SOL - 0.07)
+        .to(video.current, { scale: 1.06, duration: SOL - CIERRE, ease: "power2.inOut" }, CIERRE)
+        .to(confianza, { autoAlpha: 1, y: 0, duration: 0.06, stagger: 0.012, ease: "power2.out" }, SOL - 0.08)
         .to({}, { duration: 1 - SOL - 0.01 });
 
       // ---- La entrada, cuando se levanta el preloader ----
@@ -206,7 +204,6 @@ export default function Portada() {
     <section ref={raiz} id="inicio" className="portada" aria-labelledby="portada-titulo">
       <div data-portada-escena className="portada-escena">
         {/* El halo del sol: el tricolor de la fachada, detrás del círculo */}
-        <div data-sol-halo className="sol-halo" aria-hidden="true" />
 
         {/* El video y su velo comparten el recorte circular */}
         <div data-portada-video className="portada-video oscuro">
@@ -222,11 +219,11 @@ export default function Portada() {
             disableRemotePlayback
             data-video-fondo
             preload="auto"
-            poster="/video/portada-cine8.jpg"
+            poster="/video/portada-b2c.jpg"
             aria-label={portada.alt}
           >
-            <source media="(max-width: 767px)" src="/video/portada-cine8-movil.mp4" type="video/mp4" />
-            <source src="/video/portada-cine8.mp4" type="video/mp4" />
+            <source media="(max-width: 767px)" src="/video/portada-b2c-movil.mp4" type="video/mp4" />
+            <source src="/video/portada-b2c.mp4" type="video/mp4" />
           </video>
           <div data-portada-velo aria-hidden="true" className="portada-velo" />
         </div>
@@ -269,11 +266,11 @@ export default function Portada() {
           </ol>
         </div>
 
-        {/* Los indicadores de confianza, alrededor del sol */}
+        {/* Los indicadores de confianza, debajo del video ya enmarcado */}
         <ul data-confianza className="portada-confianza contenedor">
           {portada.confianza.map((c) => (
             <li key={c.titulo}>
-              <strong className="titulo block text-[clamp(1.35rem,0.9rem+1.5vw,2.6rem)] leading-[1.05]">{c.titulo}</strong>
+              <strong className="titulo block text-[clamp(1.3rem,0.9rem+1.2vw,2.2rem)] leading-[1.05]">{c.titulo}</strong>
               <span className="suave mt-2 block">{c.texto}</span>
             </li>
           ))}

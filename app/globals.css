@@ -617,7 +617,7 @@ html.entrada [data-portada-texto] {
   html.portada-viva .portada-video {
     inset: 0;
     height: auto;
-    clip-path: circle(var(--sol-r) at var(--sol-x) var(--sol-y));
+    clip-path: inset(var(--m-t, 0px) var(--m-x, 0px) var(--m-b, 0px) var(--m-x, 0px) round var(--m-r, 0px));
   }
   html.portada-viva .portada-texto {
     position: absolute;
@@ -627,26 +627,12 @@ html.entrada [data-portada-texto] {
   html.portada-viva .portada-tiempo + .portada-tiempo {
     display: block;
   }
-  /* El halo: el tricolor de la fachada alrededor del sol. Mide según el sol ya formado
-     (--halo), no según el recorte, que arranca enorme. */
-  html.portada-viva .sol-halo {
-    display: block;
-    position: absolute;
-    z-index: 0;
-    left: var(--sol-x);
-    top: var(--sol-y);
-    width: calc(var(--halo) * 3.5);
-    aspect-ratio: 1;
-    translate: -50% -50%;
-    border-radius: 50%;
-    background: radial-gradient(circle, var(--color-manteca) 0%, var(--color-naranja) 30%, var(--color-coral) 44%, var(--color-magenta) 56%, rgb(232 62 140 / 0) 70%);
-    filter: blur(calc(var(--halo) * 0.2));
-  }
   html.portada-viva .portada-confianza {
     position: absolute;
-    inset: 0;
-    align-content: end;
-    padding-block: 0 clamp(1.5rem, 5vh, 3rem);
+    inset: auto 0 0 0;
+    height: var(--pie);
+    align-content: center;
+    padding-block: 0;
     pointer-events: none;
   }
   @media (min-width: 768px) {
@@ -657,21 +643,24 @@ html.entrada [data-portada-texto] {
     .portada-confianza {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
-    /* Dos indicadores a cada lado del sol */
     html.portada-viva .portada-confianza {
-      grid-template-columns: minmax(0, 1fr) calc(var(--halo) * 2 + clamp(4rem, 10vw, 11rem)) minmax(0, 1fr);
-      grid-template-rows: auto auto;
-      align-content: center;
-      row-gap: clamp(2.5rem, 12vh, 7rem);
-      column-gap: 0;
-      padding-block: 0;
+      column-gap: clamp(1.5rem, 3vw, 3.5rem);
     }
-    html.portada-viva .portada-confianza li:nth-child(odd) {
-      grid-column: 1;
-      text-align: right;
+    html.portada-viva .portada-confianza li {
+      border-top: 2px solid var(--color-noche);
+      padding-top: clamp(0.9rem, 2vh, 1.4rem);
     }
-    html.portada-viva .portada-confianza li:nth-child(even) {
-      grid-column: 3;
+    html.portada-viva .portada-confianza li:nth-child(1) {
+      border-color: var(--color-naranja);
+    }
+    html.portada-viva .portada-confianza li:nth-child(2) {
+      border-color: var(--color-coral);
+    }
+    html.portada-viva .portada-confianza li:nth-child(3) {
+      border-color: var(--color-magenta);
+    }
+    html.portada-viva .portada-confianza li:nth-child(4) {
+      border-color: var(--color-magenta-hondo);
     }
   }
 

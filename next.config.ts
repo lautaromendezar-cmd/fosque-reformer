@@ -23,7 +23,7 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
-      // El video lleva la versión en el nombre (portada-cine8): una semana alcanza
+      // El video lleva la versión en el nombre (portada-b2c): una semana alcanza
       {
         source: "/video/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=604800" }],
