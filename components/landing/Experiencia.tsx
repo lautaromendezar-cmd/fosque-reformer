@@ -2,7 +2,7 @@
 
 // Experiencia F: los 3 pilares como tres pantallas de foto que se apilan. Cada panel es
 // `sticky` arriba de todo; el siguiente sube y lo tapa (nunca queda una pantalla vacía ni un
-// fundido). Mientras lo tapan, la foto del panel de abajo se aleja y baja un poco de luz.
+// fundido). Mientras lo tapan, el panel de abajo se aleja apenas, sin oscurecerse.
 // El texto va sobre una franja de sombra SÓLO abajo, donde está la letra; la foto queda limpia.
 
 import { useLayoutEffect, useRef } from "react";
@@ -32,7 +32,6 @@ export default function Experiencia() {
         // Y cuando el siguiente lo tapa, se aleja
         gsap.to(p.querySelector("[data-pilar-interior]"), {
           scale: 0.94,
-          filter: "brightness(0.55)",
           ease: "none",
           scrollTrigger: { trigger: sig, start: "top bottom", end: "top top", scrub: true },
         });

@@ -906,6 +906,11 @@ html.entrada [data-portada-texto] {
     height: 100svh;
     border-radius: clamp(1.5rem, 3vw, 3rem) clamp(1.5rem, 3vw, 3rem) 0 0;
   }
+  /* Tiempo de lectura: cada pilar queda quieto y entero un tramo de scroll antes de que el
+     siguiente empiece a taparlo (el texto está abajo, que es lo primero que se tapa). */
+  .pilar:not(:last-child) {
+    margin-bottom: 75svh;
+  }
   .pilar-interior {
     position: absolute;
     inset: 0;

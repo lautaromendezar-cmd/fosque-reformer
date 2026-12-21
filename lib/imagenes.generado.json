@@ -838,5 +838,56 @@
     ],
     "blur": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAADwAwCdASoYAAoAPu1iqU2ppaOiMAgBMB2JQBOgAzRzPv4EDedwJcGMAPz/pLnam7VIFNNs2Cck/qBk6Xvuio91l1tSF/Vfm9qveLiocS6rk5eu5bTmKiUcGqof/oVAxrdMKZSJFEhNRMDx963N39/bCPi3xH8ZNpJJVfNz44cuuZQAAAA=",
     "v": "9c5460c1"
+  },
+  "b2c-equipo": {
+    "width": 1792,
+    "height": 2004,
+    "anchos": [
+      480,
+      960,
+      1440,
+      1792
+    ],
+    "blur": "data:image/webp;base64,UklGRvAAAABXRUJQVlA4IOQAAAAwBQCdASoYABsAPu1wsFIppiSiqAgBMB2JbAClrBFBpPCvWhaV4vV8ZEgDzjH8ufSfAAD4YglXmWaxloOa7Yc0v8fTJclwiqCVPFMXERtxR7uH4WyDNkFpcrNHEBGMma9ewMhucBSUe4Scbs0XK5YoBVv9KnyEaNh5NtxUitskDW9fc7Mt0QHDd+wLF6Af+7JX1wzgPB6t/ue4drtEm/0FmMD+8JjDh7DCdwGAEgBipcJ+u07W7Lpjm2ie0NwR7xl7XeM5lRidKleX8AHOh42aqyFBcQaBzpC+jGiOoJAqsaVAAAA=",
+    "v": "c9a33316"
+  },
+  "b2c-equipo-diseno": {
+    "width": 2752,
+    "height": 1536,
+    "anchos": [
+      480,
+      960,
+      1440,
+      1920,
+      2752
+    ],
+    "blur": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAABQBACdASoYAA0APu1iqU2ppaOiMAgBMB2JYgCdMoAlxhglAY2BJfEAdbJAAP7WKCJh9NILSjJWutATfpx0qkCm2+Ad4qVUDb3HDZsBZ/OhBFnd7Jww6T4cKqZXsvejCrgWsIWmw4JOMUB7khRQb6QronoW6Y2acL+Hi9xG57/H0+eQPh/oZW16idKpX+o4iaFQHThYNDmtw8qnh6K98Q2G5tPRFwNIAAA=",
+    "v": "26968608"
+  },
+  "b2c-equipo-salas": {
+    "width": 2752,
+    "height": 1536,
+    "anchos": [
+      480,
+      960,
+      1440,
+      1920,
+      2752
+    ],
+    "blur": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAAAwBACdASoYAA0APu1iqU2ppaQiMAgBMB2JbACdMoAlshNf7NI4v53wgPAA/uqpT26m/EHhIZoarBZOgS73IQIRM2nXw7hj5yNCrw6DBm+WeBFaOv8vQp1KrJgwlpwJc4ku7OxsKO/Dxnu15Mb3QHb+5opZmORmyhkcP8IukrzLzw1GUO+D2qRmj38GMvbTx/JkAlO/BAjq73MIj5D64pJKwh4MMqSAAAA=",
+    "v": "50e59017"
+  },
+  "b2c-equipo-atmosfera": {
+    "width": 2752,
+    "height": 1536,
+    "anchos": [
+      480,
+      960,
+      1440,
+      1920,
+      2752
+    ],
+    "blur": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAABwBACdASoYAA0APu1iqU2ppaOiMAgBMB2JaACdMoR4GCIh8EUr+F1MrntIoADLKJZ4FcvikCvt5dAOnEATJYbbRcBZcieYLYnFyUM2fEFrz9tW1uVMz6aDerOmomT4TbgOhewWP7auTc13IRHhG2SGrf8sIppz6EWkUDp7bFVS63I8gHl836Rnsop9PiDSpO0Zoj2yBq4XDVGCAOTiZfFsAAA=",
+    "v": "f6d05021"
   }
 }

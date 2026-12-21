@@ -195,7 +195,7 @@ export const profesionales = {
     },
   ],
   fotos: {
-    equipo: { nombre: "equipo-salon-palmeras" as NombreImagen, alt: "El equipo de Fosque Reformer en el salón" },
+    equipo: { nombre: "b2c-equipo" as NombreImagen, alt: "El equipo de Fosque Reformer en el salón" },
     sala: { nombre: "salon-sol-clase-valen" as NombreImagen, alt: "Una profesora camina entre los Reformers durante la clase" },
   },
 };
@@ -211,19 +211,19 @@ export const equipamiento = {
       id: "diseno",
       titulo: "Diseño Exclusivo",
       texto: "Reformers de estándar internacional con biomecánica de precisión y máximo confort.",
-      foto: { nombre: "reformer-sala-tres-cuartos" as NombreImagen, alt: "El Reformer de Fosque en el salón" },
+      foto: { nombre: "b2c-equipo-diseno" as NombreImagen, alt: "Una profesora ajusta el Reformer de una alumna en el salón" },
     },
     {
       id: "salas",
       titulo: "Salas Boutique",
       texto: "Espacios exclusivos diseñados para que cada movimiento sea único.",
-      foto: { nombre: "salon-sol-reformers-negros" as NombreImagen, alt: "El salón con dos filas de Reformers y el sol al fondo" },
+      foto: { nombre: "b2c-equipo-salas" as NombreImagen, alt: "Una clase reducida en el salón, con el sol al fondo" },
     },
     {
       id: "atmosfera",
       titulo: "Atmósfera Sensorial",
       texto: "Iluminación cálida indirecta (2700K), acústica envolvente y aromaterapia Signature para desconectar y renovarte.",
-      foto: { nombre: "render-zona-social" as NombreImagen, alt: "La zona social, con luz cálida indirecta" },
+      foto: { nombre: "b2c-equipo-atmosfera" as NombreImagen, alt: "Alumnas tomando una infusión en la zona social después de clase" },
     },
   ],
 };
