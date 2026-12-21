@@ -1,24 +1,20 @@
-// El arco de luz de la película: fondo y tinta de cada escena.
-// Motor.tsx interpola entre escenas consecutivas al scrollear.
-// Ver DIRECCION-DE-ARTE.md §4.
+// El arco de luz: fondo y tinta de cada escena. components/Motor.tsx interpola entre escenas
+// consecutivas al scrollear (mismo mecanismo que el sitio B2C). Las claras pintan su propio
+// fondo; el arco sólo mezcla oscuras.
+//
+// La temperatura es el hilo del sitio: arranca fría (la prisa, el ruido) y llega a 2700K.
 
 export type Luz = { fondo: string; tinta: string; clara?: boolean };
 
 export const luces = {
-  dia: { fondo: "#243033", tinta: "#efe7dd" },          // portada: día frío
-  dorado: { fondo: "#3a2410", tinta: "#efe7dd" },       // corredor / sol
-  ambar: { fondo: "#4a2f16", tinta: "#efe7dd" },        // la diferencia
-  tibio: { fondo: "#5a4030", tinta: "#efe7dd" },        // niveles
-  marron: { fondo: "#71564b", tinta: "#efe7dd" },       // método / sedes
-  agua: { fondo: "#2f3f3d", tinta: "#efe7dd" },         // materiales
-  arena: { fondo: "#c5ac94", tinta: "#1c1310", clara: true },
-  lino: { fondo: "#f4eee6", tinta: "#1c1310", clara: true },  // bloques claros (PDF definitivo)
-  rosa: { fondo: "#d0b5b2", tinta: "#1c1310", clara: true },  // el método (rosa del manual)
-  // Los 3 Pilares: un tono por render, el fondo se desliza de uno a otro
-  oliva: { fondo: "#3d3b22", tinta: "#efe7dd" },      // recepción y café
-  sol: { fondo: "#4a3214", tinta: "#efe7dd" },        // la sala del sol
-  rosado: { fondo: "#5a3438", tinta: "#efe7dd" },     // el lounge
-  noche: { fondo: "#1c1310", tinta: "#efe7dd" },        // contacto / footer
+  noche: { fondo: "#17110e", tinta: "#efe7dd" }, // hero, footer
+  frio: { fondo: "#1d2a2e", tinta: "#e6ecea" }, // el comienzo del manifiesto
+  neutro: { fondo: "#2b2420", tinta: "#efe7dd" },
+  tibio: { fondo: "#3a2616", tinta: "#efe7dd" },
+  k2700: { fondo: "#4a2c12", tinta: "#fff1dc" }, // luz cálida 2700K
+  corteza: { fondo: "#2a1d17", tinta: "#efe7dd" }, // bloques de negocio oscuros
+  lino: { fondo: "#f4eee6", tinta: "#17110e", clara: true },
+  arena: { fondo: "#e9e0d4", tinta: "#17110e", clara: true },
 } satisfies Record<string, Luz>;
 
 export type NombreLuz = keyof typeof luces;

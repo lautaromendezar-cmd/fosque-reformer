@@ -1,31 +1,33 @@
-import Pelicula from "@/components/Pelicula";
-import Intro from "@/components/Intro";
-import ReformerAutor from "@/components/ReformerAutor";
-import MetodoTexto from "@/components/MetodoTexto";
-import Pilares from "@/components/Pilares";
-import Membresias from "@/components/Membresias";
-import Sedes from "@/components/Sedes";
-import Cierre from "@/components/Cierre";
-import Footer from "@/components/Footer";
-import { preload } from "react-dom";
-import { imagen, SIZES_PANTALLA_16_9 } from "@/lib/imagenes";
+import Portada from "@/components/landing/Portada";
+import Metodo from "@/components/landing/Metodo";
+import Niveles from "@/components/landing/Niveles";
+import Experiencia from "@/components/landing/Experiencia";
+import Profesionales from "@/components/landing/Profesionales";
+import Equipamiento from "@/components/landing/Equipamiento";
+import Sucursales from "@/components/landing/Sucursales";
+import Membresias from "@/components/landing/Membresias";
+import Academia from "@/components/landing/Academia";
+import Franquicias from "@/components/landing/Franquicias";
 
-// El inicio: la película y un adelanto de cada sección, con enlace a su página.
-export default function Inicio() {
-  // La fachada es el LCP en las dos plataformas: se pide antes de que el CSS termine de parsear.
-  const fachada = imagen("fachada-nunez-atardecer");
-  preload(fachada.src, { as: "image", imageSrcSet: fachada.avif, imageSizes: SIZES_PANTALLA_16_9, fetchPriority: "high" });
+// La landing B2C: los bloques del documento de Gerardo, en el orden de su boceto (15-dic-2026).
+//   Portada (video, cuatro tiempos y el sol con los indicadores) · Método + selector por edad ·
+//   Niveles · Experiencia (3 pilares) · Profesionales · Equipamiento · Sucursales ·
+//   Membresías · Academia · Franquicias. El cierre («Empezá hoy») y la bio van en el Footer.
+// Luz: papel de base; en verde los niveles, en foto los pilares y la fachada, en corteza
+// franquicias y en noche el pie.
+export default function Landing() {
   return (
     <>
-      <Pelicula />
-      <Intro />
-      <ReformerAutor conEnlace />
-      <MetodoTexto adelanto />
-      <Pilares conEnlace />
+      <Portada />
+      <Metodo />
+      <Niveles />
+      <Experiencia />
+      <Profesionales />
+      <Equipamiento />
+      <Sucursales />
       <Membresias />
-      <Sedes />
-      <Cierre />
-      <Footer />
+      <Academia />
+      <Franquicias />
     </>
   );
 }

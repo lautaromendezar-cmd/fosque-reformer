@@ -1,5 +1,33 @@
 # Fosque Reformer — sitio B2C
 
+> **Desde el 21-dic-2026 hay dos sitios en este repo.** `main` = el sitio de 9 páginas que está en
+> producción (todo lo que sigue más abajo, desde "Sitio anterior", lo describe). La rama
+> **`landing-20-dic`** = la landing única nueva, hecha sobre el motor de la B2B a partir del boceto
+> y el doc que Gerardo mandó el 20-dic. No pasar a `main` ni a producción hasta que él apruebe.
+
+## Landing nueva (`landing-20-dic`)
+
+- **Una sola página** (`app/page.tsx`): `Portada, Metodo, Niveles, Experiencia, Profesionales,
+  Equipamiento, Sucursales, Membresias, Academia, Franquicias` en `components/landing/`. Las 8
+  rutas viejas redirigen a su ancla (`next.config.ts`).
+- **Copy:** `content/landing.ts` y `content/sitio.ts`. Lo que viene del boceto y no del doc está
+  marcado `// BOCETO`. Lo que hay que preguntarle a Gerardo: `DUDAS-PARA-GERARDO.md`.
+- **Concepto «el sol»:** papel `#fbf8f3`, tinta noche, tricolor de la fachada como acento, bloques
+  en verde `selva`. El momento firma es la portada: 4 tiempos con scroll y el video se cierra en
+  un círculo con halo tricolor, rodeado por los 4 indicadores de confianza.
+- **Motor** (`components/Motor.tsx`, copiado de `../fosque-reformer-partners`): atributos
+  `data-revelar`, `data-escalonar`, `data-foto`, `data-leer`, `data-contar`, `data-parallax`. Los
+  estados ocultos dependen de `html.motor-listo`; sin JS todo se ve.
+- **Fotos:** `node scripts/sumar-imagenes.mjs <archivos>` suma fotos sueltas a `public/img` y al
+  manifiesto sin regenerar el resto (no correr `npm run imagenes` sin `assets/source/`).
+- **Provisorio:** video de portada = `portada-cine8` de la B2B; WhatsApp de relleno; sólo sede Núñez.
+- **No va:** serif, «Reformer de Autor», ondas, selector de país/idioma, Iniciar Sesión.
+- `material-20-dic/` (boceto, doc, referencias) está fuera de git.
+
+---
+
+# Sitio anterior (rama `main`, en producción)
+
 Sitio de Fosque Reformer (Pilates Moderno sobre el Reformer de Autor, Núñez). Next.js 16 App
 Router + TypeScript + Tailwind v4 + GSAP (ScrollTrigger, SplitText) + Lenis. Deploy en Vercel.
 

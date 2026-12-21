@@ -1,42 +1,75 @@
-// Footer: el lockup completo una sola vez, el mapa del sitio, legales y el enlace discreto
-// a franquicias.
+// El cierre y el pie, en una sola pieza: «Empezá hoy» con el CTA, la bio oficial, el menú y el
+// lockup (la única vez que aparece completo en el sitio). Detrás, el sol se pone: el mismo
+// tricolor del halo de la portada, medio disco apoyado en el borde de abajo. La página abre con
+// el sol saliendo del video y cierra con el sol bajando.
 
 import Link from "next/link";
-import { pie, marca, contacto, navegacion } from "@/content/sitio";
 import Lockup from "./Lockup";
+import { cierre } from "@/content/landing";
+import { contacto, cta, marca, navegacion, pie } from "@/content/sitio";
+import { linkWhatsApp } from "@/lib/whatsapp";
 
 export default function Footer() {
   return (
-    <footer className="escena relative border-t border-hueso/15 bg-noche text-hueso" data-luz="noche">
-      <div className="contenedor py-14 md:py-20">
-        <div className="md:grid md:grid-cols-12 md:gap-8">
-          <Lockup className="h-16 w-auto md:col-span-5 md:h-20" />
-          <nav aria-label="Mapa del sitio" className="mt-12 md:col-span-6 md:col-start-7 md:mt-0">
-            <ul className="grid grid-cols-2 gap-x-6 gap-y-3 text-[0.95rem]">
-              {navegacion.map((n) => (
-                <li key={n.href}><Link href={n.href} className="text-hueso/80 underline-offset-4 hover:underline">{n.etiqueta}</Link></li>
-              ))}
-            </ul>
-          </nav>
-        </div>
-        <div className="mt-14 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="text-[0.95rem] text-hueso/70">© {new Date().getFullYear()} {pie.aviso}</p>
-            <p className="mt-1 text-[0.85rem] text-hueso/75">{pie.credito}</p>
-          </div>
-          <nav aria-label="Legales y redes">
-            <ul className="flex flex-wrap items-center gap-x-7 gap-y-3 text-[0.95rem]">
-              {pie.links.map((l) => (
-                <li key={l.href}><Link href={l.href} className="text-hueso/80 underline-offset-4 hover:underline">{l.etiqueta}</Link></li>
-              ))}
-              <li><a href={contacto.instagram} target="_blank" rel="noopener" className="text-hueso/80 underline-offset-4 hover:underline">Instagram</a></li>
-            </ul>
-          </nav>
-        </div>
-        <p className="mt-10 text-[0.9rem] text-hueso/55">
-          <Link href={pie.franquicias.href} className="underline-offset-4 hover:underline">{pie.franquicias.etiqueta}</Link>
+    <footer className="oscuro pie relative isolate overflow-clip bg-noche">
+      <div className="pie-sol" aria-hidden="true" />
+      <div className="contenedor relative pb-8 pt-[clamp(4.5rem,10vw,8.5rem)]">
+        <p className="rotulo" data-revelar>
+          {cierre.etiqueta}
         </p>
-        <span className="oculto-visualmente">{marca.nombre}</span>
+        <p className="titulo mt-4 max-w-[18ch] text-[length:var(--text-hero)] leading-[0.98]" data-revelar="palabras">
+          {cierre.titulo}
+        </p>
+        <div className="mt-10" data-revelar>
+          <a href={linkWhatsApp()} target="_blank" rel="noopener" className="boton boton-amanecer boton-grande" data-magnetico>
+            {cta.principal}
+          </a>
+        </div>
+
+        <div className="mt-[clamp(4rem,9vw,8rem)] grid grid-cols-12 gap-x-6 gap-y-10 border-t pt-10 regla">
+          <div className="col-span-12 md:col-span-5">
+            <Lockup className="h-9 w-auto text-hueso" />
+            <p className="mt-5 font-semibold">{marca.lema}</p>
+            <ul className="suave mt-2 space-y-1 text-[length:var(--text-chico)]">
+              {cierre.bio.lineas.map((l) => (
+                <li key={l}>{l}</li>
+              ))}
+            </ul>
+            <p className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[length:var(--text-chico)] font-semibold">
+              <a href={contacto.instagram} target="_blank" rel="noopener" className="enlace-menu">
+                {contacto.usuarioInstagram}
+              </a>
+              <a href={linkWhatsApp()} target="_blank" rel="noopener" className="enlace-menu">
+                WhatsApp
+              </a>
+            </p>
+          </div>
+          {cierre.columnas.map((c) => (
+            <nav key={c.titulo} aria-label={c.titulo} className="col-span-6 md:col-span-3 lg:col-span-3 lg:first-of-type:col-start-7">
+              <p className="rotulo">{c.titulo}</p>
+              <ul className="mt-3 space-y-1 text-[length:var(--text-chico)]">
+                {navegacion.slice(c.desde, c.hasta).map((n) => (
+                  <li key={n.href}>
+                    <Link href={n.href} className="enlace-menu inline-block">
+                      {n.etiqueta}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+        </div>
+
+        <div className="suave mt-12 flex flex-wrap justify-between gap-x-8 gap-y-2 text-[length:var(--text-dato)]">
+          <p>{pie.aviso}</p>
+          <p className="flex flex-wrap gap-x-6">
+            {pie.links.map((l) => (
+              <Link key={l.href} href={l.href} className="hover:text-hueso">
+                {l.etiqueta}
+              </Link>
+            ))}
+          </p>
+        </div>
       </div>
     </footer>
   );
