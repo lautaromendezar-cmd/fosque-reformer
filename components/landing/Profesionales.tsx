@@ -9,7 +9,7 @@ import Imagen from "@/components/Imagen";
 export default function Profesionales() {
   const { fotos } = profesionales;
   return (
-    <section id="profesionales" className="bloque relative isolate overflow-clip bg-papel" aria-labelledby="profesionales-titulo">
+    <section id="profesionales" className="bloque pantalla relative isolate overflow-clip bg-papel" aria-labelledby="profesionales-titulo">
       <div className="contenedor">
         <p className="rotulo" data-revelar>
           {profesionales.etiqueta}
@@ -18,7 +18,7 @@ export default function Profesionales() {
           {profesionales.titulo}
         </h2>
 
-        <div className="mt-[clamp(2.5rem,6vw,6rem)] grid grid-cols-12 gap-x-6 gap-y-12 lg:gap-x-12">
+        <div className="mt-[clamp(2rem,5vh,3.5rem)] grid grid-cols-12 gap-x-6 gap-y-12 lg:gap-x-12">
           <div className="relative col-span-12 md:col-span-6 lg:col-span-5">
             <div className="profes-foto" data-foto>
               <Imagen nombre={fotos.equipo.nombre} alt={fotos.equipo.alt} sizes="(min-width: 768px) 46vw, 92vw" className="block h-full w-full" imgClassName="h-full w-full object-cover" />

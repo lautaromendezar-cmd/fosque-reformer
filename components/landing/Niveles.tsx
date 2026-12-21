@@ -17,18 +17,18 @@ export default function Niveles() {
   const [activo, setActivo] = useState(0);
 
   return (
-    <section id="niveles" className="oscuro bloque relative isolate overflow-clip bg-selva" aria-labelledby="niveles-titulo">
+    <section id="niveles" className="oscuro bloque pantalla relative isolate overflow-clip bg-selva" aria-labelledby="niveles-titulo">
       <div className="niveles-luz" aria-hidden="true" />
       <div className="contenedor grid grid-cols-12 gap-x-6 gap-y-12 lg:gap-x-12">
         <div className="col-span-12 lg:col-span-7">
           <p className="rotulo" data-revelar>
             {niveles.etiqueta}
           </p>
-          <h2 id="niveles-titulo" className="mt-4 max-w-[18ch] text-[length:var(--text-h2)]" data-revelar="palabras">
+          <h2 id="niveles-titulo" className="mt-4 max-w-[24ch] text-[length:var(--text-h2)]" data-revelar="palabras">
             {niveles.titulo}
           </h2>
 
-          <div className="mt-[clamp(2.5rem,5vw,4.5rem)]" data-escalonar>
+          <div className="mt-[clamp(1.5rem,4vh,3rem)]" data-escalonar>
             {niveles.items.map((n, i) => {
               const abierto = i === activo;
               return (

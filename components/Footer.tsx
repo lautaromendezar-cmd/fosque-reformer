@@ -13,11 +13,11 @@ export default function Footer() {
   return (
     <footer className="oscuro pie relative isolate overflow-clip bg-noche">
       <div className="pie-sol" aria-hidden="true" />
-      <div className="contenedor relative pb-8 pt-[clamp(4.5rem,10vw,8.5rem)]">
+      <div className="contenedor pantalla relative pb-8 pt-[clamp(4.5rem,10vh,6.5rem)]">
         <p className="rotulo" data-revelar>
           {cierre.etiqueta}
         </p>
-        <p className="titulo mt-4 max-w-[18ch] text-[length:var(--text-hero)] leading-[0.98]" data-revelar="palabras">
+        <p className="titulo mt-4 max-w-[26ch] text-[length:var(--text-hero)] leading-[0.98]" data-revelar="palabras">
           {cierre.titulo}
         </p>
         <div className="mt-10" data-revelar>
@@ -26,7 +26,7 @@ export default function Footer() {
           </a>
         </div>
 
-        <div className="mt-[clamp(4rem,9vw,8rem)] grid grid-cols-12 gap-x-6 gap-y-10 border-t pt-10 regla">
+        <div className="mt-[clamp(2.5rem,7vh,5rem)] grid grid-cols-12 gap-x-6 gap-y-10 border-t pt-10 regla">
           <div className="col-span-12 md:col-span-5">
             <Lockup className="h-9 w-auto text-hueso" />
             <p className="mt-5 font-semibold">{marca.lema}</p>

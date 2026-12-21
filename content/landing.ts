@@ -60,7 +60,7 @@ export const metodo = {
   cita: "Ni un esfuerzo de más, ni un esfuerzo de menos: cada movimiento te da resultados.",
   texto:
     "Adaptamos cada ejercicio a tu cuerpo, tu energía y tus objetivos. Lográs resultados rápidos y sostenibles sin sobreexigencias: moverte, pasarla bien y transformar tu calidad de vida.",
-  foto: { nombre: "metodo-1-clase" as NombreImagen, alt: "Una profesora corrige la postura de una alumna en plena clase" },
+  foto: { nombre: "b2c-metodo" as NombreImagen, alt: "Una profesora ajusta el Reformer de una alumna en plena clase" },
   // BOCETO: el selector por edad no está en el documento.
   selector: {
     etiqueta: "Experiencia interactiva · 20 a 60 años",
@@ -113,7 +113,7 @@ export const niveles = {
       titulo: "Movilidad, respiración y postura.",
       texto: "Reconectá con tu eje y liberá tensiones con suavidad.",
       resortes: "Resortes suaves · Enfoque postural y respiratorio", // BOCETO
-      foto: { nombre: "salon-sol-instructora-alumna" as NombreImagen, alt: "Una instructora acompaña a una alumna en el Reformer" },
+      foto: { nombre: "b2c-nivel-1" as NombreImagen, alt: "Alumnas recostadas en el Reformer, respirando con los ojos cerrados" },
     },
     {
       n: 2,
@@ -123,7 +123,7 @@ export const niveles = {
       titulo: "Fuerza, tono y coordinación.",
       texto: "Desafiá tu resistencia y elevá tu energía vital.",
       resortes: "Resortes intermedios · Ritmo dinámico y tonificación", // BOCETO
-      foto: { nombre: "metodo-3-instructores" as NombreImagen, alt: "Clase en el salón con dos instructoras guiando al grupo" },
+      foto: { nombre: "b2c-nivel-2" as NombreImagen, alt: "Cuatro alumnas de rodillas en el Reformer con los brazos extendidos" },
     },
     {
       n: 3,
@@ -133,7 +133,7 @@ export const niveles = {
       titulo: "Fluidez, control e intensidad.",
       texto: "Secuencias dinámicas para potenciar tu Powerhouse.",
       resortes: "Transiciones continuas · Control profundo de centro", // BOCETO
-      foto: { nombre: "salon-sol-clase-llena" as NombreImagen, alt: "El salón completo en una secuencia coreografiada" },
+      foto: { nombre: "b2c-nivel-3" as NombreImagen, alt: "Alumnas de pie sobre el Reformer en una estocada, con el sol del salón detrás" },
     },
     {
       n: 4,
@@ -143,7 +143,7 @@ export const niveles = {
       titulo: "Contrología moderna y potencia.",
       texto: "Máxima destreza física, fuerza y conexión cuerpo-mente.",
       resortes: "Desafío integral · Máxima expresión del Método Fosque", // BOCETO
-      foto: { nombre: "ventaja-1-metodo" as NombreImagen, alt: "Alumnas de rodillas sobre el Reformer con los brazos extendidos" },
+      foto: { nombre: "b2c-nivel-4" as NombreImagen, alt: "Alumnas sosteniendo una plancha sobre el Reformer" },
     },
   ],
 };
@@ -158,21 +158,21 @@ export const experiencia = {
       titulo: "Calidez Humana",
       texto: "Te recibimos siempre con una sonrisa y atención cercana.",
       remate: "Un espacio donde te sentís cuidada desde el primer saludo.", // BOCETO
-      foto: { nombre: "recepcion-flor-bienvenida" as NombreImagen, alt: "Una profesora recibe a una alumna en la recepción" },
+      foto: { nombre: "b2c-pilar-calidez" as NombreImagen, alt: "La recepción de Fosque: dos alumnas recién llegadas conversan junto a la barra" },
     },
     {
       rotulo: "Pilar 2",
       titulo: "Sesiones Coreografiadas",
       texto: "Clases diseñadas como obras de arte para despertar tu fuerza física e interior.",
       remate: "Fluidez musical y precisión biomecánica en cada movimiento.", // BOCETO
-      foto: { nombre: "clase-salon-sol" as NombreImagen, alt: "Dos filas de Reformers en plena clase, con el sol del salón al fondo" },
+      foto: { nombre: "b2c-pilar-sesiones" as NombreImagen, alt: "El salón completo en una secuencia coreografiada, con el sol al fondo" },
     },
     {
       rotulo: "Pilar 3",
       titulo: "Acompañamiento Semanal",
       texto: "Tu Ejecutiva y Coordinadora te guían semana a semana para que sostener el hábito sea natural.",
       remate: "Motivación real para que nunca abandones tu bienestar.", // BOCETO
-      foto: { nombre: "sala-seguimiento-sabri" as NombreImagen, alt: "Una coordinadora repasa el plan de la semana con una alumna" },
+      foto: { nombre: "b2c-pilar-acompanamiento" as NombreImagen, alt: "Una coordinadora repasa el plan de la semana con dos alumnas" },
     },
   ],
 };
@@ -277,7 +277,7 @@ export const academia = {
     { rotulo: "Programa CANE", titulo: "Excelencia Técnica", texto: "Capacitación, actualización y entrenamiento continuo para Profes Fosque." },
     { rotulo: "Formación Ejecutiva", titulo: "Gestión Humana", texto: "Especialización en atención y gestión humana para Coordinadoras y Ejecutivas F." },
   ],
-  foto: { nombre: "academia-correccion-postura" as NombreImagen, alt: "Una profesora corrige la postura de una alumna en el salón de palmeras" },
+  foto: { nombre: "b2c-academia" as NombreImagen, alt: "Instructores en formación sobre los Reformers, con una capacitadora que corrige la postura" },
 };
 
 // ---------- 11 · Bloque pre-franquicias ----------

@@ -62,29 +62,32 @@ export default function Metodo() {
   const inicial = resorte(selector.etapas[0].tension);
 
   return (
-    <section id="metodo" className="bloque relative isolate overflow-clip bg-papel" aria-labelledby="metodo-titulo">
+    <section id="metodo" className="relative isolate overflow-clip bg-papel" aria-labelledby="metodo-titulo">
       <Follaje composicion="esquina" />
-      <div className="contenedor">
-        <p className="rotulo" data-revelar>
-          {metodo.etiqueta}
-        </p>
-        <blockquote id="metodo-titulo" className="titulo metodo-cita mt-6" data-leer>
-          {`“${metodo.cita}”`}
-        </blockquote>
-
-        <div className="mt-[clamp(3rem,7vw,7rem)] grid grid-cols-12 items-start gap-x-6 gap-y-10">
-          <p className="col-span-12 max-w-[26ch] text-[length:var(--text-h3)] leading-[1.3] md:col-span-5 lg:col-span-4" data-revelar>
-            {metodo.texto}
-          </p>
-          <div className="col-span-12 md:col-span-7 lg:col-span-8">
+      <div className="contenedor bloque pantalla">
+        <div className="grid grid-cols-12 items-center gap-x-6 gap-y-10 lg:gap-x-12">
+          <div className="col-span-12 lg:col-span-7">
+            <p className="rotulo" data-revelar>
+              {metodo.etiqueta}
+            </p>
+            <blockquote id="metodo-titulo" className="titulo metodo-cita mt-5" data-leer>
+              {`“${metodo.cita}”`}
+            </blockquote>
+            <p className="mt-[clamp(1.5rem,4vh,3rem)] max-w-[40ch] text-[length:var(--text-h3)] leading-[1.3]" data-revelar>
+              {metodo.texto}
+            </p>
+          </div>
+          <div className="col-span-12 lg:col-span-5">
             <div className="metodo-foto" data-foto>
-              <Imagen nombre={metodo.foto.nombre} alt={metodo.foto.alt} sizes="(min-width: 1024px) 44vw, (min-width: 768px) 56vw, 92vw" className="block h-full w-full" imgClassName="h-full w-full object-cover" />
+              <Imagen nombre={metodo.foto.nombre} alt={metodo.foto.alt} sizes="(min-width: 1024px) 40vw, 92vw" className="block h-full w-full" imgClassName="h-full w-full object-cover" />
             </div>
           </div>
         </div>
+      </div>
 
+      <div className="contenedor pantalla pb-[clamp(4rem,10vh,6.5rem)] lg:pt-[5.5rem]">
         {/* El selector por edad */}
-        <div className="oscuro selector mt-[clamp(4rem,9vw,8rem)]" data-revelar>
+        <div className="oscuro selector" data-revelar>
           <div className="grid grid-cols-12 gap-x-6 gap-y-10">
             <div className="col-span-12 lg:col-span-5">
               <p className="rotulo">{selector.etiqueta}</p>

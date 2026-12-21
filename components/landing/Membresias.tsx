@@ -33,7 +33,7 @@ export default function Membresias() {
   }, [pack.precio]);
 
   return (
-    <section id="membresias" className="bloque relative isolate overflow-clip bg-papel" aria-labelledby="membresias-titulo">
+    <section id="membresias" className="bloque pantalla relative isolate overflow-clip bg-papel" aria-labelledby="membresias-titulo">
       <Follaje composicion="pie" />
       <div className="contenedor">
         <div className="grid grid-cols-12 items-end gap-x-6 gap-y-6">
@@ -41,7 +41,7 @@ export default function Membresias() {
             <p className="rotulo" data-revelar>
               {membresias.etiqueta}
             </p>
-            <h2 id="membresias-titulo" className="mt-4 max-w-[16ch] text-[length:var(--text-hero)] leading-[0.98]" data-revelar="palabras">
+            <h2 id="membresias-titulo" className="mt-4 max-w-[22ch] text-[length:var(--text-hero)] leading-[0.98]" data-revelar="palabras">
               {membresias.titulo}
             </h2>
           </div>
@@ -50,7 +50,7 @@ export default function Membresias() {
           </p>
         </div>
 
-        <div className="membresia mt-[clamp(2.5rem,5vw,4.5rem)]" style={{ "--paso": activo } as React.CSSProperties} data-revelar>
+        <div className="membresia mt-[clamp(1.5rem,4vh,3rem)]" style={{ "--paso": activo } as React.CSSProperties} data-revelar>
           <div className="membresia-selector" role="radiogroup" aria-label={membresias.titulo}>
             {packs.map((p, i) => (
               <button key={p.nombre} type="button" role="radio" aria-checked={i === activo} className="membresia-opcion" onClick={() => setActivo(i)}>

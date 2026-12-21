@@ -18,14 +18,14 @@ export default function Equipamiento() {
   const { zonas, luz } = equipamiento;
 
   return (
-    <section id="equipamiento" className="equipamiento bloque relative isolate" data-luz={encendida ? "encendida" : "natural"} aria-labelledby="equipamiento-titulo">
+    <section id="equipamiento" className="equipamiento bloque pantalla relative isolate" data-luz={encendida ? "encendida" : "natural"} aria-labelledby="equipamiento-titulo">
       <div className="contenedor">
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
           <div>
             <p className="rotulo" data-revelar>
               {equipamiento.etiqueta}
             </p>
-            <h2 id="equipamiento-titulo" className="mt-4 max-w-[15ch] text-[length:var(--text-h2)]" data-revelar="palabras">
+            <h2 id="equipamiento-titulo" className="mt-4 max-w-[26ch] text-[length:var(--text-h2)]" data-revelar="palabras">
               {equipamiento.titulo}
             </h2>
           </div>
@@ -42,7 +42,7 @@ export default function Equipamiento() {
           </div>
         </div>
 
-        <div className="equipamiento-marco mt-[clamp(2rem,4vw,3.5rem)]" data-foto>
+        <div className="equipamiento-marco mt-[clamp(1.5rem,3.5vh,2.5rem)]" data-foto>
           <div className="h-full w-full">
             {zonas.map((z, i) => (
               <div key={z.id} className="equipamiento-foto" data-activa={i === zona} aria-hidden={i !== zona}>

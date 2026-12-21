@@ -43,11 +43,11 @@ export default function Experiencia() {
 
   return (
     <section ref={raiz} id="experiencia" className="relative bg-papel" aria-labelledby="experiencia-titulo">
-      <div className="contenedor pb-[clamp(2.5rem,5vw,4.5rem)] pt-[clamp(4.5rem,10vw,8.5rem)]">
+      <div className="contenedor pb-[clamp(2rem,5vh,3.5rem)] pt-[clamp(4.5rem,10vh,6.5rem)]">
         <p className="rotulo" data-revelar>
           {experiencia.etiqueta}
         </p>
-        <h2 id="experiencia-titulo" className="mt-4 max-w-[16ch] text-[length:var(--text-hero)]" data-revelar="palabras">
+        <h2 id="experiencia-titulo" className="mt-4 max-w-[26ch] text-[length:var(--text-hero)]" data-revelar="palabras">
           {experiencia.titulo}
         </h2>
       </div>

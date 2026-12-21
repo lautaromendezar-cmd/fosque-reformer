@@ -36,9 +36,9 @@
   --peso-titulo: 600;
 
   /* Escala fluida */
-  --text-hero: clamp(2.5rem, 1rem + 5.6vw, 7.75rem);
-  --text-gigante: clamp(3.25rem, 0.5rem + 11vw, 15rem);
-  --text-h2: clamp(2.125rem, 1.1rem + 3.6vw, 5.25rem);
+  --text-hero: clamp(2.25rem, min(1rem + 4.4vw, 7.4vh), 6rem);
+  --text-gigante: clamp(3rem, min(0.5rem + 7vw, 12vh), 9rem);
+  --text-h2: clamp(1.9rem, min(1.05rem + 2.8vw, 5.8vh), 4.1rem);
   --text-h3: clamp(1.25rem, 1rem + 0.8vw, 1.875rem);
   --text-cita: clamp(1.5rem, 1rem + 2vw, 2.625rem);
   --text-cifra: clamp(1.875rem, 1.2rem + 1.8vw, 3.5rem);
@@ -159,7 +159,16 @@ p {
     max-width: 160rem;
   }
   .bloque {
-    padding-block: clamp(4.5rem, 10vw, 8.5rem);
+    padding-block: clamp(4rem, min(10vw, 10vh), 6.5rem);
+  }
+  /* En escritorio cada sección ocupa una pantalla y su contenido queda centrado en el alto */
+  @media (min-width: 1024px) and (min-height: 640px) {
+    .pantalla {
+      display: flex;
+      min-height: 100svh;
+      flex-direction: column;
+      justify-content: center;
+    }
   }
 
   /* ---------- Botones ---------- */
@@ -488,7 +497,7 @@ html.entrada [data-portada-texto] {
   .menu-enlace {
     display: block;
     padding-block: 0.1em;
-    font-size: clamp(1.9rem, 0.9rem + 3.4vw, 4.5rem);
+    font-size: clamp(1.75rem, 0.9rem + 2.8vw, 3.75rem);
     line-height: 1.1;
     color: var(--color-hueso);
     transition:
@@ -668,15 +677,16 @@ html.entrada [data-portada-texto] {
 
   /* ---------- Método ---------- */
   .metodo-cita {
-    max-width: 17ch;
-    font-size: clamp(2.5rem, 0.7rem + 6.6vw, 8.25rem);
+    max-width: 20ch;
+    font-size: clamp(2.1rem, min(0.8rem + 3.5vw, 6.6vh), 4.75rem);
     line-height: 0.98;
     letter-spacing: -0.02em;
   }
   .metodo-foto {
     aspect-ratio: 4 / 5;
     @media (min-width: 1024px) {
-      aspect-ratio: 3 / 2;
+      aspect-ratio: auto;
+      height: min(74svh, 46rem);
     }
     overflow: hidden;
     border-radius: clamp(1.25rem, 2.4vw, 2.5rem);
@@ -767,7 +777,7 @@ html.entrada [data-portada-texto] {
     grid-template-areas: "rotulo medidor" "nombre nombre" "foco foco";
     align-items: center;
     gap: 0.15rem 1rem;
-    padding-block: clamp(0.9rem, 1.5vw, 1.35rem);
+    padding-block: clamp(0.7rem, 1.4vh, 1.1rem);
     text-align: left;
     color: var(--suave);
     transition: color 0.35s;
@@ -783,7 +793,7 @@ html.entrada [data-portada-texto] {
   }
   .nivel-nombre {
     grid-area: nombre;
-    font-size: clamp(2.5rem, 1rem + 4.6vw, 5.75rem);
+    font-size: clamp(2rem, min(1rem + 3vw, 5.4vh), 3.75rem);
     line-height: 0.95;
     transition: translate 0.6s var(--ease-salida);
   }
@@ -876,7 +886,7 @@ html.entrada [data-portada-texto] {
     position: absolute;
     right: 1.5rem;
     bottom: 0.5rem;
-    font-size: clamp(6rem, 13vw, 14rem);
+    font-size: clamp(5rem, 10vw, 11rem);
     line-height: 0.8;
     color: var(--color-hueso);
     text-shadow: 0 0.25rem 2.5rem rgb(23 17 14 / 0.5);
@@ -911,6 +921,7 @@ html.entrada [data-portada-texto] {
   /* ---------- Profesionales ---------- */
   .profes-foto {
     aspect-ratio: 3 / 4;
+    max-height: 58svh;
     overflow: hidden;
     border-radius: clamp(1.25rem, 2.4vw, 2.5rem);
   }
@@ -954,6 +965,8 @@ html.entrada [data-portada-texto] {
   @media (min-width: 768px) {
     .equipamiento-marco {
       aspect-ratio: 16 / 8;
+      max-height: 43svh;
+      width: 100%;
     }
   }
   .equipamiento-marco > div {
@@ -1121,7 +1134,7 @@ html.entrada [data-portada-texto] {
     display: flex;
     align-items: flex-start;
     gap: 0.06em;
-    font-size: clamp(7rem, 2rem + 24vw, 25rem);
+    font-size: clamp(6rem, min(2rem + 19vw, 32vh), 19rem);
     line-height: 0.8;
   }
   .membresia-moneda {
@@ -1174,6 +1187,8 @@ html.entrada [data-portada-texto] {
   @media (min-width: 768px) {
     .academia-foto {
       aspect-ratio: 2.36;
+      max-height: 36svh;
+      width: 100%;
     }
   }
 
