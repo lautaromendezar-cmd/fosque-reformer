@@ -6,7 +6,7 @@
    Suelo papel, tinta noche, el TRICOLOR de la fachada como acento y el
    verde del mural de palmas para los bloques oscuros.
    Contrastes medidos: magenta-hondo sobre papel 6,9 · noche sobre naranja
-   8,6 · noche sobre magenta 4,9 · hueso sobre selva 11,4.
+   8,6 · noche sobre magenta 4,9.
 ------------------------------------------------------------------- */
 @theme {
   --color-noche: #17110e;
@@ -27,9 +27,6 @@
   --color-naranja: #f89b1c;
   /* B2C: el tricolor de la fachada es el acento; el verde sale del mural de palmas del salon */
   --color-magenta-hondo: #a61f5f;
-  --color-selva: #173a30;
-  --color-selva-honda: #0f2a22;
-  --color-salvia: #a9c4b0;
 
   --font-titulo: var(--font-baloo), "Baloo Bhaijaan 2", system-ui, sans-serif;
   --font-cuerpo: var(--font-figtree), "Figtree", system-ui, sans-serif;
@@ -469,7 +466,7 @@ html.entrada [data-portada-texto] {
     inset: 0;
     z-index: 45;
     overflow: clip;
-    background: var(--color-selva-honda);
+    background: var(--color-noche);
     visibility: hidden;
     clip-path: circle(0% at calc(100% - 4.5rem) 2.75rem);
     transition:
@@ -682,8 +679,25 @@ html.entrada [data-portada-texto] {
   }
   .selector {
     border-radius: clamp(1.5rem, 3vw, 3rem);
-    background: var(--color-selva);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--color-noche);
     padding: clamp(1.5rem, 4.5vw, 5rem);
+  }
+  .selector::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    bottom: 0;
+    width: 120%;
+    aspect-ratio: 2 / 1;
+    translate: -50% 74%;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 50% 50%, var(--color-manteca) 0%, var(--color-naranja) 24%, var(--color-coral) 42%, var(--color-magenta) 56%, rgb(232 62 140 / 0) 70%);
+    filter: blur(32px);
+    opacity: 0.8;
   }
   .selector-etapa {
     position: relative;
@@ -746,12 +760,16 @@ html.entrada [data-portada-texto] {
   .niveles-luz {
     position: absolute;
     z-index: -1;
-    right: -22vmax;
-    top: -34vmax;
-    width: 76vmax;
-    aspect-ratio: 1;
+    /* el mismo atardecer del pie: el sol asoma desde abajo */
+    left: 50%;
+    bottom: 0;
+    width: min(130vw, 120rem);
+    aspect-ratio: 2 / 1;
+    translate: -50% 76%;
     border-radius: 50%;
-    background: radial-gradient(circle, rgb(248 155 28 / 0.42) 0%, rgb(243 93 85 / 0.22) 36%, transparent 66%);
+    background: radial-gradient(ellipse at 50% 50%, var(--color-manteca) 0%, var(--color-naranja) 24%, var(--color-coral) 42%, var(--color-magenta) 56%, rgb(232 62 140 / 0) 70%);
+    filter: blur(36px);
+    opacity: 0.85;
   }
   .nivel {
     border-top: 1px solid var(--regla);

@@ -13,7 +13,7 @@
 - **Copy:** `content/landing.ts` y `content/sitio.ts`. Lo que viene del boceto y no del doc está
   marcado `// BOCETO`. Lo que hay que preguntarle a Gerardo: `DUDAS-PARA-GERARDO.md`.
 - **Concepto «el sol»:** papel `#fbf8f3`, tinta noche, tricolor de la fachada como acento, bloques
-  en verde `selva`. El momento firma es la portada: 4 tiempos con scroll y el video se cierra en
+  oscuros en `noche` con el atardecer tricolor del pie (el verde se descartó el 21-dic). El momento firma es la portada: 4 tiempos con scroll y el video se cierra en
   un círculo con halo tricolor, rodeado por los 4 indicadores de confianza.
 - **Motor** (`components/Motor.tsx`, copiado de `../fosque-reformer-partners`): atributos
   `data-revelar`, `data-escalonar`, `data-foto`, `data-leer`, `data-contar`, `data-parallax`. Los

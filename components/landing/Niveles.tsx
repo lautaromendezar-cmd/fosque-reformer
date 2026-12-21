@@ -17,7 +17,7 @@ export default function Niveles() {
   const [activo, setActivo] = useState(0);
 
   return (
-    <section id="niveles" className="oscuro bloque pantalla relative isolate overflow-clip bg-selva" aria-labelledby="niveles-titulo">
+    <section id="niveles" className="oscuro bloque pantalla relative isolate overflow-clip bg-noche" aria-labelledby="niveles-titulo">
       <div className="niveles-luz" aria-hidden="true" />
       <div className="contenedor grid grid-cols-12 gap-x-6 gap-y-12 lg:gap-x-12">
         <div className="col-span-12 lg:col-span-7">
