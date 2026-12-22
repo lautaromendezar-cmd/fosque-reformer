@@ -14,7 +14,7 @@ export default function Profesionales() {
         <p className="rotulo" data-revelar>
           {profesionales.etiqueta}
         </p>
-        <h2 id="profesionales-titulo" className="mt-3 text-[length:var(--text-gigante)] leading-[0.9]" data-revelar="palabras">
+        <h2 id="profesionales-titulo" className="profes-titulo mt-3 text-[length:var(--text-gigante)] leading-[0.9]" data-revelar="palabras">
           {profesionales.titulo}
         </h2>
 

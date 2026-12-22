@@ -1189,6 +1189,55 @@ html.entrada [data-portada-texto] {
     color: var(--color-luz);
   }
 
+  /* ---------- El cruce: el título de Profesionales atraviesa la pantalla (Cruce.tsx) ---------- */
+  .cruce {
+    display: none;
+  }
+  html.cruce-vivo .cruce {
+    display: block;
+    height: 240svh;
+    background: var(--color-papel);
+  }
+  .cruce-escena {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: clip;
+    isolation: isolate;
+  }
+  .cruce-foto {
+    position: absolute;
+    inset: 0;
+    /* apenas más baja que el papel: así la tapa en `lighten` queda papel parejo */
+    filter: brightness(0.9);
+  }
+  .cruce-tapa {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    background: var(--color-papel);
+    mix-blend-mode: lighten;
+  }
+  .cruce-texto {
+    flex: none;
+    white-space: nowrap;
+    font-size: max(27vw, 24svh);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: #000;
+    will-change: transform;
+  }
+  /* el título ya cruzó: el de la sección queda sólo para lectores de pantalla */
+  html.cruce-vivo .profes-titulo {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
   /* ---------- Profesionales ---------- */
   .profes-foto {
     aspect-ratio: 3 / 4;
@@ -1215,6 +1264,8 @@ html.entrada [data-portada-texto] {
 
   /* ---------- Equipamiento: el interruptor de la luz ---------- */
   .equipamiento {
+    /* los naipes esperan afuera de la pantalla: que no ensanchen la página */
+    overflow-x: clip;
     background: #f6e6cc;
     transition: background-color 1.2s ease;
   }
@@ -1239,6 +1290,24 @@ html.entrada [data-portada-texto] {
       max-height: 43svh;
       width: 100%;
     }
+  }
+  .equipamiento-mesa {
+    position: relative;
+  }
+  .naipe {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    visibility: hidden;
+    overflow: hidden;
+    border-radius: clamp(1.5rem, 3vw, 3rem);
+    box-shadow: 0 2.5rem 5rem -2rem rgb(23 17 14 / 0.55);
+    will-change: transform;
+  }
+  .naipe img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
   .equipamiento-marco > div {
     position: relative;

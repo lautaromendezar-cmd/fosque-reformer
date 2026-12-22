@@ -25,38 +25,11 @@ import Imagen from "@/components/Imagen";
 import Isotipo from "@/components/Isotipo";
 import { imagen, SIZES_PANTALLA_16_9, type NombreImagen } from "@/lib/imagenes";
 import { movimientoReducido } from "@/lib/motion";
+import { ANCHO_ISOTIPO, HUECO, trazar } from "@/lib/isotipo-forma";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
-// El hueco del isotipo: el borde de ADENTRO de sus dos arcos, unidos, en unidades del viewBox.
-// Sale de lib/marca.generado.ts. El aro queda sobre el papel, en tinta; las letras, sobre la foto.
-const CX = 187.595;
-const CY = 182.05;
-const ANCHO_ISO = 142.07;
-const SILUETA: [string, number[]][] = [
-  ["M", [191.71, 144.2]],
-  ["L", [170.77, 144.2]],
-  ["C", [152.0, 144.2, 133.96, 159.5, 130.57, 178.31]],
-  ["L", [128.99, 187.45]],
-  ["C", [127.39, 196.34, 129.31, 204.59, 134.42, 210.7]],
-  ["C", [139.39, 216.64, 146.86, 219.92, 155.47, 219.92]],
-  ["L", [203.25, 219.92]],
-  ["C", [221.84, 219.92, 239.72, 204.61, 243.11, 185.81]],
-  ["L", [245.04, 176.64]],
-  ["C", [246.7, 167.42, 244.94, 159.38, 239.95, 153.41]],
-  ["C", [234.84, 147.3, 228.0, 144.2, 219.6, 144.2]],
-];
-
-function agujero(w: number, h: number, k: number) {
-  let d = `M0 0H${w}V${h}H0Z`;
-  for (const [c, n] of SILUETA) {
-    d += c;
-    for (let i = 0; i < n.length; i += 2) {
-      d += `${(w / 2 + (n[i] - CX) * k).toFixed(1)} ${(h / 2 + (n[i + 1] - CY) * k).toFixed(1)} `;
-    }
-  }
-  return `${d}Z`;
-}
+const agujero = (w: number, h: number, k: number) => `M0 0H${w}V${h}H0Z${trazar(HUECO, w / 2, h / 2, k)}`;
 
 // La foto de la ventana (simétrica, con la profesora en el centro) y las láminas de la nube.
 const FOTO: NombreImagen = "b2c-pilar-sesiones";
@@ -112,7 +85,7 @@ export default function Umbral() {
       const medir = () => {
         const w = escena.clientWidth;
         const h = escena.clientHeight;
-        k0 = iso.offsetWidth / ANCHO_ISO;
+        k0 = iso.offsetWidth / ANCHO_ISOTIPO;
         k1 = Math.max(w / 54, h / 35);
         tapa.setAttribute("viewBox", `0 0 ${w} ${h}`);
       };

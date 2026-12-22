@@ -8,14 +8,49 @@
 // CSS (un filtro y una capa azulada en soft-light) y el fondo de la sección pasa de tibio a
 // frío. Encendida es la foto tal cual, que ya está a 2700K.
 
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { equipamiento } from "@/content/landing";
 import Imagen from "@/components/Imagen";
+import { imagen } from "@/lib/imagenes";
+import { movimientoReducido } from "@/lib/motion";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function Equipamiento() {
   const [zona, setZona] = useState(0);
   const [encendida, setEncendida] = useState(true);
   const { zonas, luz } = equipamiento;
+  const mesa = useRef<HTMLDivElement>(null);
+
+  // La entrada: las tres fotos llegan volando desde abajo a la derecha, como naipes que se
+  // reparten, y caen una sobre otra. La última queda derecha: es el marco con el recorrido.
+  useLayoutEffect(() => {
+    const el = mesa.current;
+    if (!el || movimientoReducido()) return;
+    const ctx = gsap.context(() => {
+      const naipes = gsap.utils.toArray<HTMLElement>("[data-naipe]");
+      const marco = el.querySelector<HTMLElement>(".equipamiento-marco")!;
+      const giros = [-6, 4.5, 0];
+      gsap.set(marco, { autoAlpha: 0 });
+      // todas esperan afuera desde el principio (si no, las últimas se verían ya apoyadas)
+      gsap.set(naipes, { autoAlpha: 1, x: () => window.innerWidth * 1.2, y: () => window.innerHeight * 0.9 });
+      const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: "top 78%", once: true } });
+      naipes.forEach((n, i) => {
+        tl.fromTo(
+          n,
+          { x: () => window.innerWidth * 0.75, y: () => window.innerHeight * 0.7, rotation: 38 + i * 9, scale: 0.72 },
+          { x: 0, y: 0, rotation: giros[i], scale: i === 2 ? 1 : 0.95 + i * 0.02, duration: 1.25, ease: "expo.out" },
+          i * 0.2,
+        );
+      });
+      tl.to(naipes.slice(0, 2), { rotation: 0, scale: 1, duration: 0.7, ease: "power3.inOut" }, 1.5)
+        .set(marco, { autoAlpha: 1 }, 2.2)
+        .set(naipes, { autoAlpha: 0 }, 2.2);
+    }, el);
+    return () => ctx.revert();
+  }, []);
 
   return (
     <section id="equipamiento" className="equipamiento bloque pantalla relative isolate" data-luz={encendida ? "encendida" : "natural"} aria-labelledby="equipamiento-titulo">
@@ -42,7 +77,13 @@ export default function Equipamiento() {
           </div>
         </div>
 
-        <div className="equipamiento-marco mt-[clamp(1.5rem,3.5vh,2.5rem)]" data-foto>
+        <div ref={mesa} className="equipamiento-mesa mt-[clamp(1.5rem,3.5vh,2.5rem)]">
+          {[1, 2, 0].map((i) => (
+            <div key={zonas[i].id} data-naipe className="naipe" aria-hidden="true">
+              <img src={imagen(zonas[i].foto.nombre).src.replace(/-\d+\.webp/, "-1440.webp")} alt="" loading="lazy" decoding="async" />
+            </div>
+          ))}
+        <div className="equipamiento-marco">
           <div className="h-full w-full">
             {zonas.map((z, i) => (
               <div key={z.id} className="equipamiento-foto" data-activa={i === zona} aria-hidden={i !== zona}>
@@ -51,6 +92,7 @@ export default function Equipamiento() {
             ))}
             <div className="equipamiento-frio" aria-hidden="true" />
           </div>
+        </div>
         </div>
 
         <div className="mt-6 grid gap-x-6 gap-y-2 md:grid-cols-3" role="tablist" aria-label={equipamiento.titulo}>

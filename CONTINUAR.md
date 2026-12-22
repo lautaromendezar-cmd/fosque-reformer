@@ -67,6 +67,9 @@ nube de fotos alrededor de la frase). La frase salió del bloque de Método y vi
 Lautaro lo aprobó («se siente un poco 3D») y pidió que no sean todas iguales. Sumadas el mismo día:
 `components/landing/Lamina.tsx` (Método → Niveles: el selector se inclina hacia atrás y Niveles sube
 como hoja) y la línea del tricolor que se abre hasta ser la foto del primer pilar (en Experiencia.tsx).
-Falta: una transición propia para Profesionales, Equipamiento, Sucursales, Membresías, Academia y
-Franquicias (ideas: título gigante que cruza, fotos que se reparten como naipes, mapa/sucursales con
-máscara de la forma del isotipo, lámina corteza para Franquicias); fotos de estudio sin generar. Sólo lo vi en capturas (escritorio 1440 y celular 390), no en Safari.
+Con el «seguí dale» de Lautaro se sumaron cuatro más: `Cruce.tsx` (antes de Profesionales, el título
+gigante cruza la pantalla y sus letras son ventanas a la foto de recepción; el <h2> queda sólo para
+lectores), naipes en Equipamiento (las tres fotos se reparten y caen sobre el marco, por tiempo, una
+vez), la fachada de Sucursales entra recortada con la silueta del isotipo (`lib/isotipo-forma.ts`) y
+`Barrido.tsx` (Franquicias entra de costado). Membresías y Academia quedan quietas a propósito.
+Falta: que Lautaro los vea en movimiento (sólo capturas, nada en Safari ni iPhone real); fotos de estudio sin generar. Sólo lo vi en capturas (escritorio 1440 y celular 390), no en Safari.

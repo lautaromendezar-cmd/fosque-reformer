@@ -3,6 +3,8 @@ import Metodo from "@/components/landing/Metodo";
 import Lamina from "@/components/landing/Lamina";
 import Niveles from "@/components/landing/Niveles";
 import Experiencia from "@/components/landing/Experiencia";
+import Cruce from "@/components/landing/Cruce";
+import Barrido from "@/components/landing/Barrido";
 import Profesionales from "@/components/landing/Profesionales";
 import Equipamiento from "@/components/landing/Equipamiento";
 import Sucursales from "@/components/landing/Sucursales";
@@ -24,12 +26,14 @@ export default function Landing() {
       <Lamina />
       <Niveles />
       <Experiencia />
+      <Cruce />
       <Profesionales />
       <Equipamiento />
       <Sucursales />
       <Membresias />
       <Academia />
       <Franquicias />
+      <Barrido />
     </>
   );
 }
