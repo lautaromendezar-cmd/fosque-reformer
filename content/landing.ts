@@ -10,7 +10,7 @@ import type { NombreImagen } from "@/lib/imagenes";
 // ---------- 2 · Portada: el video y los cuatro tiempos del boceto ----------
 export const portada = {
   alt: "Clase de Pilates Reformer en el salón de Fosque Reformer",
-  // Cada tiempo es una pantalla de texto sobre el video; se pasa de uno a otro con el scroll.
+  // Cada tiempo es una pantalla de texto sobre el video; pasan solos o con un clic (como en el boceto).
   tiempos: [
     {
       id: "esencia",

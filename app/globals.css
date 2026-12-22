@@ -358,6 +358,11 @@ html.precargando .precarga {
 html.precargando body {
   overflow: hidden;
 }
+/* Antes de que el JS reparta las franjas, la primera tapa toda la pantalla: si no, se ve la portada */
+.precarga-franja:first-child {
+  left: 0;
+  width: 100%;
+}
 .precarga-franja {
   position: absolute;
   top: 0;
@@ -701,6 +706,16 @@ html.entrada [data-portada-texto] {
     padding-top: 0.85rem;
     transition: color 0.4s;
   }
+  .portada-pasos button {
+    display: block;
+    width: 100%;
+    padding-bottom: 0.4rem;
+    text-align: left;
+    cursor: pointer;
+  }
+  .portada-pasos li:hover {
+    color: var(--color-hueso);
+  }
   .portada-pasos li.activo {
     color: var(--color-hueso);
   }
@@ -734,7 +749,7 @@ html.entrada [data-portada-texto] {
   }
 
   html.portada-viva .portada {
-    height: 560svh;
+    height: 210svh;
   }
   html.portada-viva .portada-escena {
     position: sticky;

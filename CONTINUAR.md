@@ -91,3 +91,12 @@ cambia con la etapa; la lámina ahora inclina la tarjeta `.selector` y no el blo
 Cruce de Profesionales potenciado (21-dic, noche): Lautaro pidió más («esa sección hay que potenciar»,
 mucho blanco). Ahora son dos renglones gigantes («Cultura de» / «Amabilidad») que cruzan en sentidos
 opuestos, terminan centrados y se abren como compuerta dejando la foto de recepción entera.
+
+## Portada y preloader (21-dic, cierre del día)
+
+- **Portada:** los cuatro tiempos ya no pasan con el scroll (había que bajar 4 pantallas, pista de
+  560svh). Ahora pasan solos cada 7 s y con un clic en la botonera, que es como lo hace el boceto
+  (una pantalla con pestañas 01–04 y avance automático). Pista de 210svh: el scroll sólo saca el
+  texto y asienta el video en su marco. El reloj se frena al scrollear y con la pestaña oculta.
+- **Preloader:** se veía la portada un instante antes de la escena, porque las franjas de la
+  cortina no tenían ancho hasta que corría el JS. La primera franja ahora tapa todo por CSS.

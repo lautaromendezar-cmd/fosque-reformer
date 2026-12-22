@@ -1,14 +1,16 @@
 "use client";
 
-// La portada: el video de la clase a pantalla completa y, con el scroll, los cuatro tiempos del
-// boceto de Gerardo (Esencia, Propósito, Experiencia, Tu vida). Al final el video se asienta en
+// La portada: el video de la clase a pantalla completa y los cuatro tiempos del boceto de Gerardo
+// (Esencia, Propósito, Experiencia, Tu vida), que pasan solos o con un clic en la botonera, como
+// en el boceto (22-dic: antes pasaban con el scroll y había que bajar cuatro pantallas). Con el
+// scroll, el video se asienta en
 // una lámina redondeada y debajo quedan los cuatro indicadores de confianza. El preloader abre
 // el sitio con el gesto inverso (la lámina se abre a pantalla completa): components/Precarga.tsx.
 //
 // Cómo está hecho:
-// - Pista alta (`.portada`, 560svh) con un escenario `sticky` de una pantalla. Sin pin de GSAP.
-// - Un solo timeline con scrub recorre la pista: cambia de tiempo, y en el último tramo achica
-//   el recorte del video (clip-path) y apaga el velo.
+// - Pista (`.portada`, 210svh) con un escenario `sticky` de una pantalla. Sin pin de GSAP.
+// - Un timeline con scrub recorre la pista: saca el texto, achica el recorte del video
+//   (clip-path) y apaga el velo.
 // - Los márgenes del marco se calculan en píxeles según la pantalla (lib/marco.ts) y se
 //   recalculan en cada refresh.
 // - Sin JS o con "reducir movimiento" la pista mide una pantalla y se ve sólo el primer tiempo,
@@ -33,10 +35,10 @@ import { medidasMarco } from "@/lib/marco";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
-// Tramos del timeline (0 a 1 de la pista). Cada tiempo se queda quieto para leerlo.
-const CAMBIOS = [0.17, 0.37, 0.57]; // dónde se pasa al tiempo siguiente
-const CIERRE = 0.78; // el último tiempo se va y el video empieza a achicarse
-const SOL = 0.93; // el video ya quedó en su marco
+// Los tiempos pasan con el reloj; el scroll (0 a 1 de la pista) sólo asienta el video.
+const DURA = 7; // segundos que se queda cada tiempo antes de pasar solo al siguiente
+const CIERRE = 0.1; // el video empieza a achicarse
+const SOL = 0.78; // el video ya quedó en su marco
 
 export default function Portada() {
   const raiz = useRef<HTMLElement>(null);
@@ -110,32 +112,61 @@ export default function Portada() {
       limpiar.push(() => ScrollTrigger.removeEventListener("refreshInit", medirPie));
       html.classList.add("portada-viva");
 
-      // ---- El recorrido con el scroll ----
-      gsap.set(tiempos.slice(1), { autoAlpha: 0, y: 60 });
+      // ---- Los cuatro tiempos pasan solos (como en el boceto: una pantalla, cuatro partes) ----
+      // Cada tramo de la botonera se llena con el reloj y al completarse pasa al siguiente; un clic
+      // salta a ese tiempo. El reloj se frena al scrollear o con la pestaña oculta.
+      const barras = pasos.map((p) => p.querySelector<HTMLElement>("i")!);
+      let actual = 0;
+      let enPortada = true;
+      let reloj: gsap.core.Tween | null = null;
+      const debeCorrer = () => enPortada && document.visibilityState === "visible";
+      const correr = () => {
+        reloj?.kill();
+        reloj = gsap.fromTo(barras[actual], { scaleX: 0 }, { scaleX: 1, duration: DURA, ease: "none", onComplete: () => mostrar((actual + 1) % tiempos.length) });
+        if (!debeCorrer()) reloj.pause();
+      };
+      const mostrar = (i: number) => {
+        if (i === actual) return correr();
+        const sale = tiempos[actual];
+        const entra = tiempos[i];
+        gsap.killTweensOf(tiempos);
+        tiempos.forEach((t) => t !== sale && t !== entra && gsap.set(t, { autoAlpha: 0 }));
+        gsap.to(sale, { autoAlpha: 0, y: -50, filter: "blur(10px)", duration: 0.45, ease: "power2.in" });
+        gsap.fromTo(entra, { autoAlpha: 0, y: 50, filter: "blur(10px)" }, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.9, ease: "power3.out", delay: 0.4, clearProps: "filter" });
+        actual = i;
+        pasos.forEach((p, k) => p.classList.toggle("activo", k === i));
+        barras.forEach((b, k) => k !== i && gsap.set(b, { scaleX: k < i ? 1 : 0 }));
+        correr();
+      };
+      const alternar = () => (debeCorrer() ? reloj?.resume() : reloj?.pause());
+      pasos.forEach((p, i) => {
+        const clic = () => mostrar(i);
+        p.addEventListener("click", clic);
+        limpiar.push(() => p.removeEventListener("click", clic));
+      });
+      document.addEventListener("visibilitychange", alternar);
+      limpiar.push(() => document.removeEventListener("visibilitychange", alternar), () => reloj?.kill());
+
+      // ---- Con el scroll: el texto se va y el video se asienta en su marco ----
+      gsap.set(tiempos.slice(1), { autoAlpha: 0, y: 50 });
       gsap.set(confianza, { autoAlpha: 0, y: 30 });
-      const tl = gsap.timeline({
-        defaults: { ease: "none" },
-        scrollTrigger: {
-          trigger: el,
-          start: "top top",
-          end: "bottom bottom",
-          scrub: 0.6,
-          invalidateOnRefresh: true,
-          onUpdate: (s) => {
-            const i = CAMBIOS.filter((c) => s.progress >= c).length;
-            pasos.forEach((p, k) => p.classList.toggle("activo", k === i));
+      gsap
+        .timeline({
+          defaults: { ease: "none" },
+          scrollTrigger: {
+            trigger: el,
+            start: "top top",
+            end: "bottom bottom",
+            scrub: 0.6,
+            invalidateOnRefresh: true,
+            onUpdate: (s) => {
+              const antes = enPortada;
+              enPortada = s.progress < 0.04;
+              if (antes !== enPortada) alternar();
+            },
           },
-        },
-      });
-      CAMBIOS.forEach((c, i) => {
-        tl.to(tiempos[i], { autoAlpha: 0, y: -70, filter: "blur(10px)", duration: 0.05, ease: "power2.in" }, c - 0.05)
-          .fromTo(tiempos[i + 1], { autoAlpha: 0, y: 70, filter: "blur(10px)" }, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.07, ease: "power2.out" }, c)
-          .fromTo(`[data-paso]:nth-child(${i + 1}) i`, { scaleX: 0 }, { scaleX: 1, duration: c - (CAMBIOS[i - 1] ?? 0) }, CAMBIOS[i - 1] ?? 0);
-      });
-      tl.fromTo("[data-paso]:nth-child(4) i", { scaleX: 0 }, { scaleX: 1, duration: CIERRE - CAMBIOS[2] }, CAMBIOS[2])
-        // el último tiempo y la botonera se van
-        .to([tiempos[3], "[data-pasos]"], { autoAlpha: 0, y: -50, duration: 0.05, ease: "power2.in" }, CIERRE - 0.04)
-        // el video se asienta en su marco
+        })
+        .to("[data-portada-texto]", { autoAlpha: 0, y: -60, duration: 0.2, ease: "power1.in" }, 0.03)
         .to(
           marco,
           {
@@ -149,9 +180,9 @@ export default function Portada() {
           },
           CIERRE,
         )
-        .to("[data-portada-velo]", { opacity: 0, duration: 0.1 }, CIERRE + 0.02)
+        .to("[data-portada-velo]", { opacity: 0, duration: 0.2 }, CIERRE + 0.04)
         .to(video.current, { scale: 1.06, duration: SOL - CIERRE, ease: "power2.inOut" }, CIERRE)
-        .to(confianza, { autoAlpha: 1, y: 0, duration: 0.06, stagger: 0.012, ease: "power2.out" }, SOL - 0.08)
+        .to(confianza, { autoAlpha: 1, y: 0, duration: 0.12, stagger: 0.025, ease: "power2.out" }, SOL - 0.14)
         .to({}, { duration: 1 - SOL - 0.01 });
 
       // ---- La entrada, cuando se levanta el preloader ----
@@ -174,7 +205,8 @@ export default function Portada() {
           .from(st.words, { yPercent: 70, opacity: 0, filter: "blur(18px)", duration: 1.5, ease: "expo.out", stagger: 0.09 }, 0.55)
           .to(resto, { opacity: 1, y: 0, duration: 1.1, ease: "expo.out", stagger: 0.16 }, 1.5)
           .to(barra, { y: 0, opacity: 1, duration: 1.1, ease: "expo.out", stagger: 0.12 }, 1.9)
-          .to("[data-pasos]", { opacity: 1, duration: 0.9, ease: "power2.out" }, 2.3);
+          .to("[data-pasos]", { opacity: 1, duration: 0.9, ease: "power2.out" }, 2.3)
+          .call(correr, undefined, 3.2);
       });
     }, el);
 
@@ -246,11 +278,13 @@ export default function Portada() {
           </div>
 
           {/* En qué tiempo estás: cuatro tramos que se van llenando */}
-          <ol data-pasos className="portada-pasos" aria-hidden="true">
+          <ol data-pasos className="portada-pasos">
             {portada.tiempos.map((t, i) => (
               <li key={t.id} data-paso className={i === 0 ? "activo" : ""}>
-                <i />
-                <span>{t.nombre}</span>
+                <button type="button" aria-label={`Ver: ${t.nombre}`}>
+                  <i />
+                  <span>{t.nombre}</span>
+                </button>
               </li>
             ))}
           </ol>
