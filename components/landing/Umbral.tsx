@@ -31,8 +31,8 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
 
 const agujero = (w: number, h: number, k: number) => `M0 0H${w}V${h}H0Z${trazar(HUECO, w / 2, h / 2, k)}`;
 
-// Fotos de estudio (telón liso, sin arquitectura): scripts/gen-21-dic/estudio.py
-const FOTO: NombreImagen = "estudio-clase";
+// Fotos propias de esta entrada, en el salón como el resto: scripts/gen-21-dic/umbral.py
+const FOTO: NombreImagen = "umbral-clase";
 type Lamina = {
   nombre: NombreImagen;
   /** ancho en vw y lugar final (desde el centro, en vw y vh): escritorio y celular */
@@ -41,9 +41,9 @@ type Lamina = {
   giro: number;
 };
 const LAMINAS: Lamina[] = [
-  { nombre: "estudio-fuerza", e: { w: 15, x: -35, y: -12 }, m: { w: 27, x: -25, y: -31 }, giro: -3 },
-  { nombre: "estudio-calma", e: { w: 22, x: -22, y: 31 }, m: { w: 42, x: -20, y: 29 }, giro: 2 },
-  { nombre: "estudio-metodo", e: { w: 14, x: 34, y: 23 }, m: { w: 25, x: 28, y: 34 }, giro: 3 },
+  { nombre: "umbral-remo", e: { w: 15, x: -35, y: -12 }, m: { w: 27, x: -25, y: -31 }, giro: -3 },
+  { nombre: "umbral-cierre", e: { w: 22, x: -22, y: 31 }, m: { w: 42, x: -20, y: 29 }, giro: 2 },
+  { nombre: "umbral-guia", e: { w: 14, x: 34, y: 23 }, m: { w: 25, x: 28, y: 34 }, giro: 3 },
 ];
 // Dónde queda la foto grande al achicarse (escala y lugar desde el centro)
 const FINAL = { e: { s: 0.26, x: 32, y: -17 }, m: { s: 0.27, x: 27, y: -31 } };

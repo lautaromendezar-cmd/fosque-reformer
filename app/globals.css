@@ -993,8 +993,32 @@ html.entrada [data-portada-texto] {
   }
 
   /* ---------- La lámina: Niveles sube y tapa el selector (components/landing/Lamina.tsx) ---------- */
-  html.lamina-viva #metodo {
-    padding-bottom: 100svh;
+  /* El aire sobre el que el selector se queda quieto: 150svh para que pasen sus tres etapas
+     (Metodo.tsx) + 100svh que tapa Niveles. Es un bloque y no un padding porque un `sticky` no
+     entra en el padding de su contenedor. */
+  .lamina-aire {
+    display: none;
+  }
+  html.lamina-viva .lamina-aire {
+    display: block;
+    height: 250svh;
+  }
+  /* cuánto falta para la etapa siguiente: una línea que se llena bajo el botón activo */
+  .selector-etapa {
+    position: relative;
+  }
+  .selector-etapa > i {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    transform-origin: 0 50%;
+    scale: 0 1;
+    background: linear-gradient(90deg, var(--color-naranja), var(--color-coral), var(--color-magenta));
+  }
+  html.lamina-viva .selector-etapa[aria-selected="true"] > i {
+    scale: var(--tramo, 0) 1;
   }
   html.lamina-viva [data-lamina-base] {
     position: sticky;

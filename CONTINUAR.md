@@ -74,8 +74,12 @@ vez), la fachada de Sucursales entra recortada con la silueta del isotipo (`lib/
 `Barrido.tsx` (Franquicias entra de costado). Membresías y Academia quedan quietas a propósito.
 Falta: que Lautaro los vea en movimiento (sólo capturas, nada en Safari ni iPhone real); fotos de estudio sin generar. Sólo lo vi en capturas (escritorio 1440 y celular 390), no en Safari.
 
-Fotos de estudio (21-dic, tarde): 4 con Nano Banana Pro sobre telón arena liso, sin arquitectura
-(`scripts/gen-21-dic/estudio.py`, salen a `fotos-nuevas/estudio-21-dic/`; 10 créditos con un reintento,
-quedan ~810). `estudio-clase` es la foto de la ventana y `estudio-fuerza`, `estudio-calma` y
-`estudio-metodo` son la nube del Umbral. El resto de la página sigue con las fotos del salón: falta que
-Lautaro diga si se reemplazan todas (serían ~12 más, 24 créditos).
+Fotos de estudio (21-dic, tarde): DESCARTADAS por Lautaro el mismo día («ese fondo no existe», «no sé si
+van a estar aprobadas»). Regla: las fotos se mantienen en la línea del salón (sol, palmeras, techo
+dorado) y el público es de mujeres de 30 a 50. Se reemplazaron por 4 fotos propias del Umbral en el
+salón (`scripts/gen-21-dic/umbral.py` → `fotos-nuevas/umbral-21-dic/`): `umbral-clase` (ventana),
+`umbral-remo`, `umbral-cierre`, `umbral-guia` (nube). Gasto del día en esto: 18 créditos.
+
+Selector por edad: Lautaro notó que al scrollear no se entendía que tenía tres partes. Ahora el bloque
+queda quieto (`.lamina-aire`, 250svh) y las etapas pasan solas con el scroll, con una línea que se
+llena bajo la etapa activa; el clic sigue andando. Después lo tapa Niveles.

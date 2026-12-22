@@ -3,18 +3,22 @@
 // El Método Fosque: la frase de Gerardo en grande (se enciende palabra por palabra con el
 // scroll), el texto principal junto a una foto de clase, y el selector por edad del boceto.
 //
-// El selector es lo interactivo de la sección: se elige una etapa y cambian el enfoque, la
+// El selector es lo interactivo de la sección: las etapas pasan solas con el scroll (el bloque
+// queda quieto mientras tanto) y también se elige una etapa con clic: y cambian el enfoque, la
 // calibración del Reformer y el resultado. La calibración se dibuja como un RESORTE (lo que en
 // un Reformer regula de verdad la resistencia): más tensión, más estirado. El número de tensión
 // sólo acompaña al texto del boceto (media-alta, equilibrada, suave); no es un dato técnico.
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { metodo } from "@/content/landing";
 import Imagen from "@/components/Imagen";
 import Follaje from "@/components/Follaje";
 import Umbral from "@/components/landing/Umbral";
 import { movimientoReducido } from "@/lib/motion";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const ANCHO = 600; // unidades del SVG
 const ESPIRAS = 11;
@@ -60,6 +64,32 @@ export default function Metodo() {
     };
   }, [etapa.tension]);
 
+  // Las etapas pasan solas con el scroll: mientras el selector está quieto (queda `sticky`, ver
+  // Lamina.tsx) la pista se reparte en tres tramos, uno por etapa. Así se ve que son tres aunque
+  // nadie haga clic; el clic sigue funcionando. Cada botón muestra cuánto falta para la siguiente.
+  const bloque = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = bloque.current;
+    if (!el || movimientoReducido()) return;
+    const n = selector.etapas.length;
+    let ultima = 0;
+    const st = ScrollTrigger.create({
+      trigger: el,
+      start: () => `top ${Math.min(0, window.innerHeight - el.offsetHeight)}px`,
+      end: () => `+=${window.innerHeight * 1.5}`,
+      invalidateOnRefresh: true,
+      onUpdate: (s) => {
+        const i = Math.min(n - 1, Math.floor(s.progress * n));
+        el.style.setProperty("--tramo", String(Math.min(1, s.progress * n - i)));
+        if (i !== ultima) {
+          ultima = i;
+          setActiva(i);
+        }
+      },
+    });
+    return () => st.kill();
+  }, [selector.etapas.length]);
+
   const inicial = resorte(selector.etapas[0].tension);
 
   return (
@@ -82,7 +112,7 @@ export default function Metodo() {
         </div>
       </div>
 
-      <div data-lamina-base className="contenedor pantalla pb-[clamp(4rem,10vh,6.5rem)] lg:pt-[5.5rem]">
+      <div ref={bloque} data-lamina-base className="contenedor pantalla pb-[clamp(4rem,10vh,6.5rem)] lg:pt-[5.5rem]">
         {/* El selector por edad */}
         <div className="oscuro selector" data-revelar>
           <div className="grid grid-cols-12 gap-x-6 gap-y-10">
@@ -103,6 +133,7 @@ export default function Metodo() {
                   >
                     <span className="titulo">{e.edad}</span>
                     <span>{e.nombre}</span>
+                    <i aria-hidden="true" />
                   </button>
                 ))}
               </div>
@@ -148,6 +179,7 @@ export default function Metodo() {
           </div>
         </div>
       </div>
+      <div className="lamina-aire" aria-hidden="true" />
     </section>
   );
 }
