@@ -992,6 +992,22 @@ html.entrada [data-portada-texto] {
     }
   }
 
+  /* ---------- La lámina: Niveles sube y tapa el selector (components/landing/Lamina.tsx) ---------- */
+  html.lamina-viva #metodo {
+    padding-bottom: 100svh;
+  }
+  html.lamina-viva [data-lamina-base] {
+    position: sticky;
+    top: var(--pegado, 0px);
+    will-change: transform;
+  }
+  html.lamina-viva #niveles {
+    z-index: 2;
+    margin-top: -100svh;
+    border-radius: var(--punta, 3.5rem) var(--punta, 3.5rem) 0 0;
+    box-shadow: 0 -2rem 5rem -2rem rgb(23 17 14 / 0.45);
+  }
+
   /* ---------- Niveles ---------- */
   .niveles-luz {
     position: absolute;
@@ -1154,6 +1170,13 @@ html.entrada [data-portada-texto] {
     border-radius: inherit;
     background: var(--color-noche);
     transform-origin: 50% 0%;
+  }
+  /* la línea de la que nace el primer pilar: tapa la foto con el tricolor y se apaga al abrirse */
+  .pilar-linea {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    background: linear-gradient(90deg, var(--color-naranja), var(--color-coral) 50%, var(--color-magenta));
   }
   .pilar-sombra {
     position: absolute;

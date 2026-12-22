@@ -64,5 +64,9 @@ estudio sobre telón liso (Nano Banana, ~130 créditos en total).
 
 Hecho: `components/landing/Umbral.tsx`, la entrada del Método (ventana del isotipo → foto a sangre →
 nube de fotos alrededor de la frase). La frase salió del bloque de Método y vive en el Umbral.
-Falta: que Lautaro lo vea en movimiento y decida si se extiende al resto; línea y lámina sin hacer;
-fotos de estudio sin generar. Sólo lo vi en capturas (escritorio 1440 y celular 390), no en Safari.
+Lautaro lo aprobó («se siente un poco 3D») y pidió que no sean todas iguales. Sumadas el mismo día:
+`components/landing/Lamina.tsx` (Método → Niveles: el selector se inclina hacia atrás y Niveles sube
+como hoja) y la línea del tricolor que se abre hasta ser la foto del primer pilar (en Experiencia.tsx).
+Falta: una transición propia para Profesionales, Equipamiento, Sucursales, Membresías, Academia y
+Franquicias (ideas: título gigante que cruza, fotos que se reparten como naipes, mapa/sucursales con
+máscara de la forma del isotipo, lámina corteza para Franquicias); fotos de estudio sin generar. Sólo lo vi en capturas (escritorio 1440 y celular 390), no en Safari.

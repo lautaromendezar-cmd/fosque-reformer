@@ -1,5 +1,6 @@
 import Portada from "@/components/landing/Portada";
 import Metodo from "@/components/landing/Metodo";
+import Lamina from "@/components/landing/Lamina";
 import Niveles from "@/components/landing/Niveles";
 import Experiencia from "@/components/landing/Experiencia";
 import Profesionales from "@/components/landing/Profesionales";
@@ -20,6 +21,7 @@ export default function Landing() {
     <>
       <Portada />
       <Metodo />
+      <Lamina />
       <Niveles />
       <Experiencia />
       <Profesionales />

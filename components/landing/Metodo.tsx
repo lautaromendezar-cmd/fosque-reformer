@@ -82,7 +82,7 @@ export default function Metodo() {
         </div>
       </div>
 
-      <div className="contenedor pantalla pb-[clamp(4rem,10vh,6.5rem)] lg:pt-[5.5rem]">
+      <div data-lamina-base className="contenedor pantalla pb-[clamp(4rem,10vh,6.5rem)] lg:pt-[5.5rem]">
         {/* El selector por edad */}
         <div className="oscuro selector" data-revelar>
           <div className="grid grid-cols-12 gap-x-6 gap-y-10">

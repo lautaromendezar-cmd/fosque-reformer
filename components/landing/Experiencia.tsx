@@ -2,7 +2,7 @@
 
 // Experiencia F: los 3 pilares como tres pantallas de foto que se apilan. Cada panel es
 // `sticky` arriba de todo; el siguiente sube y lo tapa (nunca queda una pantalla vacía ni un
-// fundido). Mientras lo tapan, el panel de abajo se aleja apenas, sin oscurecerse.
+// fundido). El primero se abre desde una línea del tricolor. Mientras lo tapan, el panel de abajo se aleja apenas, sin oscurecerse.
 // El texto va sobre una franja de sombra SÓLO abajo, donde está la letra; la foto queda limpia.
 
 import { useLayoutEffect, useRef } from "react";
@@ -27,6 +27,18 @@ export default function Experiencia() {
         const foto = p.querySelector("[data-pilar-foto]");
         // La foto entra un poco más cerca y se asienta mientras el panel sube
         gsap.fromTo(foto, { scale: 1.16 }, { scale: 1, ease: "none", scrollTrigger: { trigger: p, start: "top bottom", end: "top top", scrub: true } });
+        // El primero no sube como hoja: nace de una línea del tricolor que se abre hasta ser la foto
+        if (i === 0) {
+          gsap
+            .timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: p, start: "top 45%", end: "top top", scrub: true } })
+            .fromTo(
+              p.querySelector("[data-pilar-interior]"),
+              { clipPath: "inset(49.7% 10% 49.7% 10% round 99px)" },
+              { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 1, ease: "power2.inOut" },
+              0,
+            )
+            .fromTo(p.querySelector("[data-pilar-linea]"), { opacity: 1 }, { opacity: 0, duration: 0.4 }, 0.12);
+        }
         const sig = paneles[i + 1];
         if (!sig) return;
         // Y cuando el siguiente lo tapa, se aleja
@@ -51,13 +63,14 @@ export default function Experiencia() {
         </h2>
       </div>
 
-      {experiencia.pilares.map((p) => (
+      {experiencia.pilares.map((p, i) => (
         <article key={p.titulo} data-pilar className="pilar oscuro">
           <div data-pilar-interior className="pilar-interior">
             <div data-pilar-foto className="absolute inset-0">
               <Imagen nombre={p.foto.nombre} alt={p.foto.alt} sizes={SIZES_PANTALLA_16_9} className="block h-full w-full" imgClassName="h-full w-full object-cover" />
             </div>
             <div className="pilar-sombra" aria-hidden="true" />
+            {i === 0 ? <div data-pilar-linea className="pilar-linea" aria-hidden="true" /> : null}
             <div className="contenedor contenedor-ancho relative flex h-full flex-col justify-end pb-[clamp(2rem,6vh,4.5rem)]">
               <div className="grid grid-cols-12 items-end gap-x-6 gap-y-5">
                 <div className="col-span-12 lg:col-span-7">
