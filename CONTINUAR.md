@@ -73,3 +73,9 @@ lectores), naipes en Equipamiento (las tres fotos se reparten y caen sobre el ma
 vez), la fachada de Sucursales entra recortada con la silueta del isotipo (`lib/isotipo-forma.ts`) y
 `Barrido.tsx` (Franquicias entra de costado). Membresías y Academia quedan quietas a propósito.
 Falta: que Lautaro los vea en movimiento (sólo capturas, nada en Safari ni iPhone real); fotos de estudio sin generar. Sólo lo vi en capturas (escritorio 1440 y celular 390), no en Safari.
+
+Fotos de estudio (21-dic, tarde): 4 con Nano Banana Pro sobre telón arena liso, sin arquitectura
+(`scripts/gen-21-dic/estudio.py`, salen a `fotos-nuevas/estudio-21-dic/`; 10 créditos con un reintento,
+quedan ~810). `estudio-clase` es la foto de la ventana y `estudio-fuerza`, `estudio-calma` y
+`estudio-metodo` son la nube del Umbral. El resto de la página sigue con las fotos del salón: falta que
+Lautaro diga si se reemplazan todas (serían ~12 más, 24 créditos).

@@ -31,8 +31,8 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
 
 const agujero = (w: number, h: number, k: number) => `M0 0H${w}V${h}H0Z${trazar(HUECO, w / 2, h / 2, k)}`;
 
-// La foto de la ventana (simétrica, con la profesora en el centro) y las láminas de la nube.
-const FOTO: NombreImagen = "b2c-pilar-sesiones";
+// Fotos de estudio (telón liso, sin arquitectura): scripts/gen-21-dic/estudio.py
+const FOTO: NombreImagen = "estudio-clase";
 type Lamina = {
   nombre: NombreImagen;
   /** ancho en vw y lugar final (desde el centro, en vw y vh): escritorio y celular */
@@ -41,11 +41,9 @@ type Lamina = {
   giro: number;
 };
 const LAMINAS: Lamina[] = [
-  { nombre: "b2c-nivel-2", e: { w: 13, x: -37, y: -13 }, m: { w: 27, x: -25, y: -31 }, giro: -3 },
-  { nombre: "b2c-equipo-atmosfera", e: { w: 18, x: -27, y: 28 }, m: { w: 42, x: -20, y: 29 }, giro: 2 },
-  { nombre: "b2c-pilar-acompanamiento", e: { w: 15, x: -6, y: -34 }, m: null, giro: 2 },
-  { nombre: "b2c-nivel-4", e: { w: 12, x: 37, y: 24 }, m: { w: 25, x: 28, y: 34 }, giro: 3 },
-  { nombre: "b2c-academia", e: { w: 17, x: 8, y: 37 }, m: null, giro: -2 },
+  { nombre: "estudio-fuerza", e: { w: 15, x: -35, y: -12 }, m: { w: 27, x: -25, y: -31 }, giro: -3 },
+  { nombre: "estudio-calma", e: { w: 22, x: -22, y: 31 }, m: { w: 42, x: -20, y: 29 }, giro: 2 },
+  { nombre: "estudio-metodo", e: { w: 14, x: 34, y: 23 }, m: { w: 25, x: 28, y: 34 }, giro: 3 },
 ];
 // Dónde queda la foto grande al achicarse (escala y lugar desde el centro)
 const FINAL = { e: { s: 0.26, x: 32, y: -17 }, m: { s: 0.27, x: 27, y: -31 } };
