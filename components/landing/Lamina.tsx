@@ -19,9 +19,11 @@ gsap.registerPlugin(ScrollTrigger);
 export default function Lamina() {
   useLayoutEffect(() => {
     const base = document.querySelector<HTMLElement>("[data-lamina-base]");
+    // se inclina la tarjeta, no el bloque: el fondo desenfocado queda quieto detrás
+    const tarjeta = base?.querySelector<HTMLElement>(".selector");
     const hoja = document.getElementById("niveles");
     const html = document.documentElement;
-    if (!base || !hoja || movimientoReducido()) return;
+    if (!base || !tarjeta || !hoja || movimientoReducido()) return;
     html.classList.add("lamina-viva");
     const medir = () => base.style.setProperty("--pegado", `${Math.min(0, window.innerHeight - base.offsetHeight)}px`);
     medir();
@@ -30,7 +32,7 @@ export default function Lamina() {
     const ctx = gsap.context(() => {
       gsap
         .timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: hoja, start: "top bottom", end: "top top", scrub: true } })
-        .to(base, { scale: 0.88, rotationX: 9, transformPerspective: 1400, transformOrigin: "50% 100%", duration: 1 }, 0)
+        .to(tarjeta, { scale: 0.88, rotationX: 9, transformPerspective: 1400, transformOrigin: "50% 100%", duration: 1 }, 0)
         .fromTo(hoja, { "--punta": "3.5rem" }, { "--punta": "0rem", duration: 0.22 }, 0.78);
     });
     return () => {

@@ -16,9 +16,15 @@ import { metodo } from "@/content/landing";
 import Imagen from "@/components/Imagen";
 import Follaje from "@/components/Follaje";
 import Umbral from "@/components/landing/Umbral";
+import { imagen, type NombreImagen } from "@/lib/imagenes";
 import { movimientoReducido } from "@/lib/motion";
 
 gsap.registerPlugin(ScrollTrigger);
+
+// El fondo del selector: una foto de clase por etapa, muy desenfocada, para que la pantalla no
+// quede en papel liso mientras el bloque está quieto. Es color y luz, no se llega a leer la foto.
+const FONDOS: NombreImagen[] = ["b2c-nivel-4", "b2c-nivel-2", "b2c-nivel-1"];
+const fondo = (n: NombreImagen) => imagen(n).src.replace(/-\d+\.webp/, "-480.webp");
 
 const ANCHO = 600; // unidades del SVG
 const ESPIRAS = 11;
@@ -113,6 +119,11 @@ export default function Metodo() {
       </div>
 
       <div ref={bloque} data-lamina-base className="contenedor pantalla pb-[clamp(4rem,10vh,6.5rem)] lg:pt-[5.5rem]">
+        <div className="selector-fondo" aria-hidden="true">
+          {FONDOS.map((n, i) => (
+            <img key={n} src={fondo(n)} alt="" loading="lazy" decoding="async" data-activa={i === activa} />
+          ))}
+        </div>
         {/* El selector por edad */}
         <div className="oscuro selector" data-revelar>
           <div className="grid grid-cols-12 gap-x-6 gap-y-10">
