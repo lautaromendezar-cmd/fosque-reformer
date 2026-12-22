@@ -5,6 +5,7 @@ import Niveles from "@/components/landing/Niveles";
 import Experiencia from "@/components/landing/Experiencia";
 import Cruce from "@/components/landing/Cruce";
 import Barrido from "@/components/landing/Barrido";
+import ProfesEntrada from "@/components/landing/ProfesEntrada";
 import Profesionales from "@/components/landing/Profesionales";
 import Equipamiento from "@/components/landing/Equipamiento";
 import Sucursales from "@/components/landing/Sucursales";
@@ -28,6 +29,7 @@ export default function Landing() {
       <Experiencia />
       <Cruce />
       <Profesionales />
+      <ProfesEntrada />
       <Equipamiento />
       <Sucursales />
       <Membresias />

@@ -20,7 +20,7 @@ export default function Profesionales() {
 
         <div className="mt-[clamp(2rem,5vh,3.5rem)] grid grid-cols-12 gap-x-6 gap-y-12 lg:gap-x-12">
           <div className="relative col-span-12 md:col-span-6 lg:col-span-5">
-            <div className="profes-foto" data-foto>
+            <div className="profes-foto">
               <Imagen nombre={fotos.equipo.nombre} alt={fotos.equipo.alt} sizes="(min-width: 768px) 46vw, 92vw" className="block h-full w-full" imgClassName="h-full w-full object-cover" />
             </div>
             <div className="profes-foto-chica" data-parallax="-34">

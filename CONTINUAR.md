@@ -100,3 +100,7 @@ opuestos, terminan centrados y se abren como compuerta dejando la foto de recepc
   texto y asienta el video en su marco. El reloj se frena al scrollear y con la pestaña oculta.
 - **Preloader:** se veía la portada un instante antes de la escena, porque las franjas de la
   cortina no tenían ancho hasta que corría el JS. La primera franja ahora tapa todo por CSS.
+- **Cruce en dos colores:** la mitad de arriba va en noche (`darken`, letra blanca) y la de abajo
+  en papel (`lighten`). Al revés no sirve: abajo la foto es oscura y sobre noche no se lee.
+- **Profesionales:** `ProfesEntrada.tsx` mueve las dos fotos con el scroll (la grande llega
+  inclinada desde la izquierda, la chica cruza desde la derecha y queda apenas torcida).

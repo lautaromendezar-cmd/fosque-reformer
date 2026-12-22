@@ -1287,10 +1287,17 @@ html.entrada [data-portada-texto] {
     will-change: transform;
   }
   /* se pisan un píxel en la unión para que no se cuele una línea de foto */
+  /* la mitad de arriba va en noche: mismo truco al revés (`darken`, letra blanca). Va arriba
+     porque ahí la foto es clara (plantas, luz del techo); abajo es oscura y sobre noche no se lee */
   .cruce-hoja-arriba {
     top: 0;
     bottom: calc(50% - 1px);
     align-items: flex-end;
+    background: var(--color-noche);
+    mix-blend-mode: darken;
+  }
+  .cruce-hoja-arriba .cruce-texto {
+    color: #fff;
   }
   .cruce-hoja-abajo {
     top: 50%;
@@ -1319,6 +1326,7 @@ html.entrada [data-portada-texto] {
 
   /* ---------- Profesionales ---------- */
   .profes-foto {
+    will-change: transform;
     aspect-ratio: 3 / 4;
     max-height: 58svh;
     overflow: hidden;
