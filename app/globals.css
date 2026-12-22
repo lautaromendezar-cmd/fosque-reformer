@@ -340,45 +340,173 @@ html.motor-listo [data-foto]:not(.revelado) {
 }
 
 /* ---------- Preloader (sólo la primera visita de la sesión) ----------
-   Papel con el isotipo en tinta y la línea tricolor, que avanza con la carga real. Al terminar,
-   la línea se abre en la lámina de la portada y la lámina en la pantalla entera: es una ventana
-   (`.precarga-ventana`, transparente, con una sombra enorme color papel alrededor) por la que
-   se ve el video que ya está corriendo debajo. */
+   El isotipo flota en el centro con las fotos del estudio en órbita, sobre papel con luz tibia
+   que se mueve; abajo, el porcentaje de la carga real. La capa en sí es transparente: el papel
+   lo ponen las franjas de la cortina, que al final suben y dejan ver la portada.
+   Posiciones y movimiento: components/Precarga.tsx. */
 .precarga {
   position: fixed;
   inset: 0;
   z-index: 90;
   display: none;
-  place-items: center;
   overflow: hidden;
-  background: var(--color-papel);
   color: var(--color-noche);
 }
 html.precargando .precarga {
-  display: grid;
+  display: block;
 }
 html.precargando body {
   overflow: hidden;
 }
-.precarga-riel {
-  position: relative;
-  height: 2px;
-  width: min(15rem, 52vw);
-  border-radius: 2px;
-  background: rgb(23 17 14 / 0.1);
+.precarga-franja {
+  position: absolute;
+  top: 0;
+  bottom: -2px;
+  background: var(--color-papel);
+  will-change: transform;
 }
-.precarga-linea {
+/* La luz: tres manchas del amanecer de la marca, muy abiertas, que derivan despacio */
+.precarga-fondo {
   position: absolute;
   inset: 0;
-  border-radius: inherit;
+  overflow: hidden;
+  background: radial-gradient(60% 50% at 50% 46%, rgb(255 224 140 / 0.38), rgb(255 224 140 / 0) 70%);
+}
+.precarga-fondo i {
+  position: absolute;
+  width: 62vmax;
+  height: 62vmax;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.5;
+  animation: precarga-deriva 9s ease-in-out infinite alternate;
+}
+.precarga-fondo i:nth-child(1) {
+  left: -22vmax;
+  top: -26vmax;
+  background: radial-gradient(circle, rgb(248 155 28 / 0.55), rgb(248 155 28 / 0) 68%);
+}
+.precarga-fondo i:nth-child(2) {
+  right: -24vmax;
+  bottom: -30vmax;
+  background: radial-gradient(circle, rgb(232 62 140 / 0.34), rgb(232 62 140 / 0) 68%);
+  animation-duration: 11s;
+  animation-direction: alternate-reverse;
+}
+.precarga-fondo i:nth-child(3) {
+  right: -12vmax;
+  top: -30vmax;
+  background: radial-gradient(circle, rgb(243 93 85 / 0.3), rgb(243 93 85 / 0) 68%);
+  animation-duration: 13s;
+}
+@keyframes precarga-deriva {
+  from {
+    transform: translate3d(-4vmax, -3vmax, 0) scale(1);
+  }
+  to {
+    transform: translate3d(7vmax, 6vmax, 0) scale(1.18);
+  }
+}
+/* La escena: todo se ubica desde el centro de la pantalla */
+.precarga-escena {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  width: 0;
+  height: 0;
+}
+.precarga-foto {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: hidden;
+  border-radius: clamp(0.9rem, 1.4vw, 1.4rem);
+  background-color: var(--color-lino-hondo);
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 1.4rem 2.6rem -1.2rem rgb(66 48 42 / 0.5);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.precarga-foto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.precarga-centro {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  translate: -50% -50%;
+  perspective: 700px;
+  will-change: transform;
+}
+.precarga-objeto {
+  position: relative;
+  transform-style: preserve-3d;
+}
+/* El espesor: copias del isotipo hacia atrás, en el marrón de la marca; la de adelante, en tinta */
+.precarga-capa {
+  color: var(--color-marron);
+}
+.precarga-capa + .precarga-capa {
+  position: absolute;
+  inset: 0;
+}
+.precarga-capa:first-child {
+  position: relative;
+  z-index: 1;
+  color: var(--color-noche);
+}
+.precarga-sombra {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: calc(100% + 1.6rem);
+  height: 0.9rem;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(66 48 42 / 0.34), rgb(66 48 42 / 0));
+}
+.precarga-pie {
+  position: absolute;
+  inset: auto 0 clamp(1.5rem, 5vh, 3rem) 0;
+  z-index: 4;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.precarga-numero {
+  font-size: clamp(3.4rem, 2rem + 6vw, 7.5rem);
+  line-height: 0.82;
+  font-variant-numeric: tabular-nums;
+}
+.precarga-numero small {
+  margin-left: 0.12em;
+  font-size: 0.32em;
+  color: var(--color-magenta-hondo);
+}
+.precarga-leyenda {
+  max-width: 14ch;
+  text-align: right;
+  font-size: var(--text-chico);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--color-marron);
+}
+.precarga-riel {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 4;
+  height: 3px;
+}
+.precarga-linea {
+  height: 100%;
   background: linear-gradient(90deg, var(--color-magenta), var(--color-coral), var(--color-naranja), var(--color-ambar));
   transform-origin: left;
   transform: scaleX(0);
-}
-.precarga-ventana {
-  position: absolute;
-  visibility: hidden;
-  box-shadow: 0 0 0 150vmax var(--color-papel);
 }
 /* La entrada de la portada: hasta que Portada.tsx toma el control, el header y el texto no se ven
    (así no parpadean antes de animarse). La clase `entrada` la pone el script inline del <head>

@@ -30,11 +30,13 @@ Los scripts con los prompts sí están: `scripts/gen-21-dic/` (corren desde
 
 ## Hecho el 21-dic (segunda sesión)
 
-- Preloader propio de la B2C (antes era el mismo de la B2B): papel, isotipo en tinta y la línea
-  tricolor, que avanza con la carga real (fuentes, cuadro inicial, video listo; piso 0,9 s, tope
-  4,5 s). Salida: la línea se abre en la lámina de la portada y la lámina en la pantalla entera
-  (`components/Precarga.tsx`, medidas compartidas en `lib/marco.ts`). Medido en local: ~3,6 s en
-  total con todo rápido, ~5 s a 1,6 Mbps. **Sin commitear ni publicar: falta que Lautaro lo vea.**
+- Preloader propio de la B2C (antes era el mismo de la B2B). La primera versión (papel, línea que
+  se abría en la lámina) no le alcanzó a Lautaro: pidió algo más complejo, con referencia (objeto
+  flotando + porcentaje + cortina). Versión actual: el isotipo flota en el centro con espesor,
+  7 fotos del estudio giran en órbita, fondo papel con luz tibia en movimiento, porcentaje de la
+  carga real (piso 2,2 s, tope 5 s); al llegar a 100 la cortina de franjas sube y el isotipo viaja
+  hasta la cápsula del header. Todo en `components/Precarga.tsx`. Publicado en el link de abajo;
+  falta su opinión del ritmo.
 
 ## Pendiente
 
