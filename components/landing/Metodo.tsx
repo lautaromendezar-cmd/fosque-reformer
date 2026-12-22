@@ -13,6 +13,7 @@ import gsap from "gsap";
 import { metodo } from "@/content/landing";
 import Imagen from "@/components/Imagen";
 import Follaje from "@/components/Follaje";
+import Umbral from "@/components/landing/Umbral";
 import { movimientoReducido } from "@/lib/motion";
 
 const ANCHO = 600; // unidades del SVG
@@ -63,17 +64,13 @@ export default function Metodo() {
 
   return (
     <section id="metodo" className="relative isolate overflow-clip bg-papel" aria-labelledby="metodo-titulo">
+      {/* La entrada: la ventana del isotipo y la nube de fotos alrededor de la frase */}
+      <Umbral />
       <Follaje composicion="esquina" />
       <div className="contenedor bloque pantalla">
         <div className="grid grid-cols-12 items-center gap-x-6 gap-y-10 lg:gap-x-12">
           <div className="col-span-12 lg:col-span-7">
-            <p className="rotulo" data-revelar>
-              {metodo.etiqueta}
-            </p>
-            <blockquote id="metodo-titulo" className="titulo metodo-cita mt-5" data-leer>
-              {`“${metodo.cita}”`}
-            </blockquote>
-            <p className="mt-[clamp(1.5rem,4vh,3rem)] max-w-[40ch] text-[length:var(--text-h3)] leading-[1.3]" data-revelar>
+            <p className="titulo max-w-[24ch] text-[length:var(--text-h2)] leading-[1.08]" data-leer>
               {metodo.texto}
             </p>
           </div>

@@ -792,6 +792,111 @@ html.entrada [data-portada-texto] {
     }
   }
 
+  /* ---------- Umbral del Método (components/landing/Umbral.tsx) ----------
+     Sin JS: el rótulo y la frase, nada más. Con JS (html.umbral-vivo): pista y escenario fijo. */
+  .umbral-escena {
+    position: relative;
+    isolation: isolate;
+  }
+  .umbral-texto {
+    padding: clamp(4rem, 12vh, 8rem) clamp(1.25rem, 5vw, 5rem) 0;
+  }
+  .umbral-cita {
+    margin-top: 1.1rem;
+    max-width: 17ch;
+    font-size: clamp(1.75rem, min(0.9rem + 2.3vw, 5.2vh), 3.5rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .umbral-lamina,
+  .umbral-foto,
+  .umbral-tapa,
+  .umbral-iso {
+    display: none;
+  }
+  html.umbral-vivo .umbral {
+    height: 400svh;
+  }
+  html.umbral-vivo .umbral-escena {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: clip;
+    background: var(--color-papel);
+  }
+  html.umbral-vivo .umbral-texto {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    padding: 0 1.25rem;
+    text-align: center;
+  }
+  html.umbral-vivo .umbral-lamina {
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 1;
+    overflow: hidden;
+    border-radius: clamp(0.75rem, 1.3vw, 1.4rem);
+    box-shadow: 0 1.5rem 3rem -1.25rem rgb(23 17 14 / 0.45);
+    will-change: transform;
+    width: var(--w-e);
+  }
+  @media (max-width: 767px), (orientation: portrait) {
+    html.umbral-vivo .umbral-lamina {
+      width: var(--w-m);
+    }
+    html.umbral-vivo .umbral-lamina-ancha {
+      display: none;
+    }
+  }
+  .umbral-lamina img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  html.umbral-vivo .umbral-foto {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    overflow: hidden;
+    background: var(--color-noche);
+    box-shadow: 0 4rem 8rem -3rem rgb(23 17 14 / 0.5);
+    will-change: transform;
+  }
+  .umbral-velo {
+    position: absolute;
+    inset: 0;
+    background: rgb(23 17 14 / 0.34);
+  }
+  html.umbral-vivo .umbral-tapa {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    width: 100%;
+    height: 100%;
+  }
+  html.umbral-vivo .umbral-iso {
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 5;
+    width: clamp(11rem, 24vw, 22rem);
+    translate: -50% -50%;
+    color: var(--color-noche);
+  }
+  /* el aro en tinta sobre el papel; la F y la R en papel sobre la foto */
+  .umbral-iso path:nth-child(n + 3) {
+    fill: var(--color-papel);
+  }
+
   /* ---------- Método ---------- */
   .metodo-cita {
     max-width: 20ch;

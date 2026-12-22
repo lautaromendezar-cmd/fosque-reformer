@@ -35,8 +35,7 @@ Los scripts con los prompts sí están: `scripts/gen-21-dic/` (corren desde
   flotando + porcentaje + cortina). Versión actual: el isotipo flota en el centro con espesor,
   7 fotos del estudio giran en órbita, fondo papel con luz tibia en movimiento, porcentaje de la
   carga real (piso 2,2 s, tope 5 s); al llegar a 100 la cortina de franjas sube y el isotipo viaja
-  hasta la cápsula del header. Todo en `components/Precarga.tsx`. Publicado en el link de abajo;
-  falta su opinión del ritmo.
+  hasta la cápsula del header. Todo en `components/Precarga.tsx`. Publicado en el link de abajo y aprobado por Lautaro.
 
 ## Pendiente
 
@@ -54,3 +53,16 @@ Los scripts con los prompts sí están: `scripts/gen-21-dic/` (corren desde
   vercel deploy --prod --yes --scope lautaro-mendez-s-projects`. No se actualiza sola con el push.
 - Mandarle `DUDAS-PARA-GERARDO.md`. WhatsApp real. Precio de la B2C sin cerrar.
 - No probado: Safari/Mac con trackpad ni un iPhone real.
+
+## Prototipo «estudio sin paredes» (21-dic)
+
+Lautaro quiere sensación de cine, pero sin video del edificio (Gerardo discutiría paredes, plantas
+y cuadros). Referencias que pasó: voyeurverite.com, indigo-laboratory.it, 108.supply, tesoroxp.com,
+omaya-yachts.com, lettra.dev. La idea acordada: la forma del isotipo como ventana, nube de fotos,
+una línea que se transforma y una lámina de color por capítulo; después, fotos de personas en
+estudio sobre telón liso (Nano Banana, ~130 créditos en total).
+
+Hecho: `components/landing/Umbral.tsx`, la entrada del Método (ventana del isotipo → foto a sangre →
+nube de fotos alrededor de la frase). La frase salió del bloque de Método y vive en el Umbral.
+Falta: que Lautaro lo vea en movimiento y decida si se extiende al resto; línea y lámina sin hacer;
+fotos de estudio sin generar. Sólo lo vi en capturas (escritorio 1440 y celular 390), no en Safari.
