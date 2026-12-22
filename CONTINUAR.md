@@ -87,3 +87,7 @@ llena bajo la etapa activa; el clic sigue andando. Después lo tapa Niveles.
 Fondo del selector (21-dic, noche): Lautaro pidió que mientras el bloque está quieto el fondo no sea
 blanco liso. Va una foto de clase muy desenfocada por etapa (`.selector-fondo`, b2c-nivel-4/2/1) que
 cambia con la etapa; la lámina ahora inclina la tarjeta `.selector` y no el bloque entero.
+
+Cruce de Profesionales potenciado (21-dic, noche): Lautaro pidió más («esa sección hay que potenciar»,
+mucho blanco). Ahora son dos renglones gigantes («Cultura de» / «Amabilidad») que cruzan en sentidos
+opuestos, terminan centrados y se abren como compuerta dejando la foto de recepción entera.

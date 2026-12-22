@@ -1245,7 +1245,7 @@ html.entrada [data-portada-texto] {
   }
   html.cruce-vivo .cruce {
     display: block;
-    height: 240svh;
+    height: 300svh;
     background: var(--color-papel);
   }
   .cruce-escena {
@@ -1261,19 +1261,33 @@ html.entrada [data-portada-texto] {
     /* apenas más baja que el papel: así la tapa en `lighten` queda papel parejo */
     filter: brightness(0.9);
   }
-  .cruce-tapa {
+  .cruce-hoja {
     position: absolute;
-    inset: 0;
+    left: 0;
+    right: 0;
     display: flex;
-    align-items: center;
+    overflow: hidden;
     background: var(--color-papel);
     mix-blend-mode: lighten;
+    will-change: transform;
+  }
+  /* se pisan un píxel en la unión para que no se cuele una línea de foto */
+  .cruce-hoja-arriba {
+    top: 0;
+    bottom: calc(50% - 1px);
+    align-items: flex-end;
+  }
+  .cruce-hoja-abajo {
+    top: 50%;
+    bottom: 0;
+    align-items: flex-start;
   }
   .cruce-texto {
     flex: none;
     white-space: nowrap;
-    font-size: max(27vw, 24svh);
-    line-height: 1;
+    /* en escritorio cada renglón entra entero en el ancho; en celular manda el alto y pasa de largo */
+    font-size: min(max(17.5vw, 26svh), 47svh);
+    line-height: 0.92;
     letter-spacing: -0.03em;
     color: #000;
     will-change: transform;
